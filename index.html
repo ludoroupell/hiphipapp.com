@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hip Hip! · Every birthday in your life</title>
+<meta name="description" content="Hip Hip! remembers birthdays and due dates, suggests gifts that suit each age and has a wish ready on the day. Everything stays on your iPhone.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Hip Hip!">
+<meta property="og:description" content="Every birthday in your life, including the ones that haven’t happened yet.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="wordmark" href="index.html" aria-current="page">Hip Hip!</a>
+  <nav class="nav" aria-label="Site">
+    <a href="privacy/index.html">Privacy</a>
+    <a href="support/index.html">Help</a>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <div class="home">
+    <div>
+      <h1>Every birthday in your life, including the ones that haven’t happened yet</h1>
+      <p class="lede">Hip Hip! remembers birthdays and due dates, suggests gifts that suit each age and has a wish ready on the day.</p>
+      <div class="soon">
+        <!-- When Hip Hip! is live, swap this pill for Apple's App Store badge, linked to the listing. -->
+        <span class="pill">Coming soon to iPhone</span>
+        <p>Everything stays on your phone.</p>
+      </div>
+    </div>
+
+    <div>
+      <button class="candle" type="button" aria-label="Blow out the candle" aria-describedby="candle-note">
+        <svg viewBox="0 0 360 400" role="presentation" focusable="false">
+          <circle cx="180" cy="234" r="150" fill="#17141F"/>
+          <circle cx="180" cy="228" r="150" fill="#FF8AD8" stroke="#17141F" stroke-width="3"/>
+          <g class="bits">
+            <rect class="bit" x="172" y="86" width="12" height="28" rx="6" fill="#2F5BFF" stroke="#17141F" stroke-width="2" style="--dx:-96px;--dy:-34px;--r:-30deg"/>
+            <circle class="bit" cx="180" cy="100" r="8" fill="#2ED3A0" stroke="#17141F" stroke-width="2" style="--dx:92px;--dy:-48px"/>
+            <circle class="bit" cx="180" cy="100" r="6" fill="#FFFFFF" stroke="#17141F" stroke-width="2" style="--dx:-60px;--dy:-82px"/>
+            <rect class="bit" x="172" y="86" width="12" height="28" rx="6" fill="#FFC93C" stroke="#17141F" stroke-width="2" style="--dx:118px;--dy:6px;--r:40deg"/>
+            <path class="bit" d="M162 100c6-8 12-8 18 0s12 8 18 0" fill="none" stroke="#FF5A36" stroke-width="5" stroke-linecap="round" style="--dx:40px;--dy:-92px;--r:-12deg"/>
+            <circle class="bit" cx="180" cy="100" r="7" fill="#FF5A36" stroke="#17141F" stroke-width="2" style="--dx:-120px;--dy:18px"/>
+          </g>
+          <text x="180" y="338" text-anchor="middle" font-family="Shrikhand, ui-rounded, sans-serif" font-size="250" fill="#FFC93C" stroke="#17141F" stroke-width="7" stroke-linejoin="round" paint-order="stroke">3</text>
+          <line x1="190" y1="134" x2="190" y2="112" stroke="#17141F" stroke-width="5" stroke-linecap="round"/>
+          <path class="smoke" d="M190 100c-8-10 8-16 0-28" fill="none" stroke="#5B5566" stroke-width="4" stroke-linecap="round"/>
+          <g class="flame">
+            <path d="M190 52c14 16 21 28 21 39a21 21 0 0 1-42 0c0-11 7-23 21-39z" fill="#FF5A36" stroke="#17141F" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M190 74c7 8 10 14 10 19a10 10 0 0 1-20 0c0-5 3-11 10-19z" fill="#FFC93C"/>
+          </g>
+        </svg>
+      </button>
+      <p class="candle-note" id="candle-note" aria-live="polite">Tap the candle to blow it out</p>
+    </div>
+  </div>
+
+  <ul class="points">
+    <li>
+      <span class="dot" style="background:#FF5A36" aria-hidden="true"></span>
+      <div>
+        <h2>Bumps become birthdays</h2>
+        <p>Add a friend’s due date. When the baby arrives, it becomes their first birthday.</p>
+      </div>
+    </li>
+    <li>
+      <span class="dot" style="background:#FFC93C" aria-hidden="true"></span>
+      <div>
+        <h2>Ages that mean something</h2>
+        <p>Every child’s page knows what their next age means for gifts.</p>
+      </div>
+    </li>
+    <li>
+      <span class="dot" style="background:#2ED3A0" aria-hidden="true"></span>
+      <div>
+        <h2>Private by design</h2>
+        <p>No account, no ads, no tracking. Your people stay on your phone. <a href="privacy/index.html">How it works</a></p>
+      </div>
+    </li>
+  </ul>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="wordmark" href="index.html">Hip Hip!</a>
+    <p>Made in the UK. No ads, no tracking.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="privacy/index.html">Privacy</a>
+      <a href="support/index.html">Help</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  // Blow out the candle: the flame snuffs, confetti pops, then it relights.
+  const candle = document.querySelector('.candle');
+  const note = document.getElementById('candle-note');
+  let relight;
+  candle.addEventListener('click', () => {
+    if (candle.dataset.state === 'out') return;
+    candle.dataset.state = 'out';
+    note.textContent = 'Make a wish.';
+    clearTimeout(relight);
+    relight = setTimeout(() => {
+      candle.dataset.state = '';
+      note.textContent = 'Tap the candle to blow it out';
+    }, 3200);
+  });
+}
+</script>
+</body>
+</html>
