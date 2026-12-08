@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthdays to add · Hip Hip!</title>
+<meta name="description" content="Someone’s shared birthdays with you. Add them to Hip Hip!, no typing.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFC93C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hip Hip!">
+<meta property="og:title" content="Birthdays to add in Hip Hip!">
+<meta property="og:description" content="Tap to see who’s in it and add them to Hip Hip!, no typing.">
+<meta property="og:image" content="https://hiphipapp.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hip Hip!, with a lit birthday candle for the exclamation mark">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png">
+<link rel="preload" href="../fonts/Shrikhand-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/DMSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/add.css">
+<script src="../assets/add.js" defer></script>
+</head>
+<body class="add">
+<!--
+  A share link from the app: https://hiphipapp.com/add/#1… (canvas board 32d).
+  The dates ride after the #, which browsers never send to a server, so GitHub Pages only ever
+  serves this empty page. add.js reads them in the visitor's own browser and shows them; nothing
+  is sent or kept. With Hip Hip! installed, iOS opens the app instead and this page never shows.
+-->
+<a class="skip" href="#main">Skip to the dates</a>
+
+<div class="add-top" aria-hidden="true">
+  <span class="bit b1"></span><span class="bit b2"></span><span class="bit b3"></span><span class="bit b4"></span>
+</div>
+
+<main id="main" class="add-page">
+  <a class="wordmark" href="../index.html">Hip Hip!</a>
+
+  <!-- Shown while the link is read, and if this browser can't read it. -->
+  <section class="state" data-state="reading">
+    <h1>Birthdays shared with you</h1>
+    <p class="sub">Someone’s sent you dates to add to Hip Hip!, no typing.</p>
+    <noscript><p class="sub">Open this link on your iPhone to see who’s in it.</p></noscript>
+  </section>
+
+  <section class="state" data-state="dates" hidden>
+    <h1 id="dates-title"></h1>
+    <p class="sub">Get the free app and they’ll be waiting. No sign-up, no typing.</p>
+    <ul class="dates" id="dates-list" aria-labelledby="dates-title"></ul>
+    <p class="more" id="dates-more" hidden></p>
+  </section>
+
+  <section class="state" data-state="unread" hidden>
+    <h1 id="unread-title">Birthdays shared with you</h1>
+    <p class="sub">This browser can’t show what’s inside the link, but Hip Hip! can.</p>
+  </section>
+
+  <section class="state" data-state="expired" hidden>
+    <span class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    </span>
+    <h1>This link has run out</h1>
+    <p class="sub" id="expired-text">Links from Hip Hip! work for a month.</p>
+    <div class="card">
+      <p class="card-t" id="expired-ask">Ask for a new one</p>
+      <p class="card-s">It takes two taps in Hip Hip!: People, then Share.</p>
+    </div>
+    <p class="fine">Nothing from this link is shown or kept.</p>
+  </section>
+
+  <section class="state" data-state="damaged" hidden>
+    <span class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+    </span>
+    <h1>This link doesn’t open</h1>
+    <p class="sub">Part of it is missing, which can happen when a link is copied. Ask whoever sent it to share it again.</p>
+    <p class="fine">Nothing from this link is kept.</p>
+  </section>
+
+  <section class="state" data-state="newer" hidden>
+    <span class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    </span>
+    <h1>This link needs a newer Hip Hip!</h1>
+    <p class="sub">It was made by a newer version of the app. Update Hip Hip! from the App Store, then tap the link again.</p>
+  </section>
+
+  <section class="state" data-state="empty" hidden>
+    <h1>Birthdays, shared by link</h1>
+    <p class="sub">Hip Hip! can send the family the birthdays and due dates you keep, in one link. Whoever taps it adds them to their own Hip Hip!, no typing.</p>
+    <a class="button" href="../index.html">See Hip Hip!</a>
+  </section>
+
+  <!-- Getting the app, for the dates and for a link this browser can't read. -->
+  <div class="get" id="get" hidden>
+    <a class="get-button" id="get-button" href="../index.html#get">Get Hip Hip! free</a>
+    <p class="get-note" id="get-note" aria-live="polite">Then open Hip Hip! and tap Paste.</p>
+    <a class="open" id="open-app" href="hiphip://add">Already have it? Open in Hip Hip!</a>
+  </div>
+
+  <p class="trust" id="trust" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <span>These dates came inside the link and are shown by your phone. Our website never sees or keeps them.</span>
+  </p>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="wordmark" href="../index.html">Hip Hip!</a>
+    <p>Made in the UK. No ads, no tracking.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../privacy/index.html">Privacy</a>
+      <a href="../support/index.html">Help</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

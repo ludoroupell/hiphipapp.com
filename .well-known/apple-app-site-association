@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["Z6582DXDRL.com.hiphipapp.ios"],
+        "components": [
+          { "/": "/add/", "#": "?*", "comment": "A share link with dates after the #" },
+          { "/": "/add", "#": "?*", "comment": "The same, without the last slash" }
+        ]
+      }
+    ]
+  }
+}

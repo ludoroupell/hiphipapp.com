@@ -1,0 +1,89 @@
+/* Hip Hip! website: the page a share link opens when Hip Hip! isn't on the phone (add/, board 32d).
+   On top of site.css, which brings the fonts, tokens, skip link and footer. Light mode only. */
+
+body.add { background: var(--ground); }
+/* Display rules below would otherwise show what's meant to be hidden. */
+body.add [hidden] { display: none !important; }
+
+/* The sunshine block behind the heading, as on the board, with a little confetti beside the
+   wordmark. add.js sets --top to end it under whichever heading is showing. */
+.add-top {
+  position: absolute; inset: 0 0 auto; height: var(--top, 300px); z-index: -1; overflow: hidden;
+  background: var(--sunshine); border-radius: 0 0 36px 36px;
+}
+body.add { position: relative; isolation: isolate; }
+.add-top .bit { position: absolute; display: block; border-radius: 3px; }
+.add-top .b1 { left: calc(50% + 104px); top: 26px; width: 9px; height: 20px; background: var(--cobalt); rotate: 24deg; }
+.add-top .b2 { left: calc(50% + 150px); top: 58px; width: 10px; height: 10px; border-radius: 50%; background: var(--bubblegum); }
+.add-top .b3 { left: calc(50% + 52px); top: 52px; width: 8px; height: 19px; background: var(--mint); rotate: -28deg; }
+.add-top .b4 { left: calc(50% + 128px); top: 84px; width: 7px; height: 7px; border-radius: 2px; background: var(--ink); rotate: 45deg; }
+
+.add-page { max-width: 30rem; margin: 0 auto; padding: 22px 20px 0; color: var(--ink); }
+.add-page .wordmark { display: inline-block; font-size: 26px; }
+
+.add-page h1 {
+  margin: 22px 0 0; max-width: 15em;
+  font: 400 clamp(26px, 7vw, 32px)/1.22 var(--display); color: var(--ink); text-wrap: balance;
+}
+.add-page .sub { margin: 12px 0 0; max-width: 32ch; color: var(--ink); font: 600 16px/1.4 var(--text); }
+
+/* The dates, as rows in the app */
+.dates {
+  margin: 0; padding: 4px 0; list-style: none;
+  border-radius: 24px; background: var(--paper); overflow: hidden;
+}
+.dates li { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 14px 8px 12px; }
+.dates li + li { background: linear-gradient(var(--line), var(--line)) no-repeat right top / calc(100% - 70px) 1px; }
+.tile {
+  flex: none; display: grid; place-content: center; justify-items: center;
+  width: 46px; height: 46px; border-radius: 14px; color: var(--ink);
+}
+.tile .d { font: 400 20px/22px var(--display); }
+.tile .m { font: 700 10px/12px var(--text); letter-spacing: 0.08em; }
+.tile.on-cobalt { color: var(--ground); }
+.tile.bump { background: var(--ground); border: 1.5px dashed var(--ink); }
+.who { min-width: 0; display: flex; flex-direction: column; }
+.who b { font: 700 16px/1.25 var(--text); color: var(--ink); overflow-wrap: anywhere; }
+.who span { font: 500 14px/1.3 var(--text); color: var(--muted); }
+.more { margin: 10px 0 0; color: var(--muted); font: 600 14px/1.4 var(--text); text-align: center; }
+
+/* Whatever follows the heading starts just below the sunshine block (add.js ends it 36px under). */
+.state > .sub + * { margin-top: 54px !important; }
+
+/* Problems: the badge, a grey card and a quiet line, as in the app */
+.badge {
+  display: grid; place-items: center; width: 64px; height: 64px; margin-top: 30px;
+  border: 2.5px solid var(--ink); border-radius: 50%; background: var(--ground); color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+.card { margin: 28px 0 0; padding: 16px 18px; border-radius: 20px; background: var(--paper); }
+.card p { margin: 0; }
+.card-t { font: 700 17px/1.3 var(--text); color: var(--ink); }
+.card-s { margin-top: 4px !important; font: 500 15px/1.4 var(--text); color: var(--ink2); }
+.fine { margin: 18px 0 0; color: var(--muted); font: 500 14px/1.4 var(--text); }
+.state .button { margin-top: 28px; }
+
+/* Getting the app: the tomato sticker button from the board */
+.get { margin-top: 28px; text-align: center; }
+.get-button {
+  display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 24px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--tomato); box-shadow: 0 3px 0 var(--ink);
+  color: var(--ink); font: 700 17px/1 var(--text); text-decoration: none;
+  transition: transform var(--press) var(--ease), box-shadow var(--press) var(--ease);
+}
+.get-button:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
+.get-button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.get-note { margin: 12px 0 0; color: var(--ink2); font: 500 14.5px/1.4 var(--text); }
+.open {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 8px;
+  color: var(--ink); font: 700 15.5px/1.2 var(--text);
+}
+.open:hover { color: var(--ink); }
+
+.trust {
+  display: flex; gap: 10px; align-items: flex-start; margin: 20px 0 0; padding: 12px 14px;
+  border-radius: 16px; background: var(--paper); color: var(--muted); font: 500 14px/1.4 var(--text);
+}
+.trust svg { flex: none; margin-top: 2px; }
+
+body.add .foot { margin-top: 64px; }
