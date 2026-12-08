@@ -1,0 +1,716 @@
+/* Hip Hip! home page, hiphipapp.com. Light mode only.
+   Made from website direction D3b (board 26g) on 8 December 2026 and edited by hand from then on.
+   Tokens match app/ManyHappy/Design/Theme.swift. Motion is scroll-driven CSS: everything the scroll
+   moves is moved or faded (transform and opacity) so the browser can run it off the main thread,
+   except the candle's frames. Without scroll-driven animations, or with Reduce Motion, the page is still. */
+
+@font-face { font-family: "Shrikhand"; src: url("../fonts/Shrikhand-Regular.woff2") format("woff2"), url("../fonts/Shrikhand-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/DMSans-Medium.woff2") format("woff2"), url("../fonts/DMSans-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/DMSans-SemiBold.woff2") format("woff2"), url("../fonts/DMSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/DMSans-Bold.woff2") format("woff2"), url("../fonts/DMSans-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #FFFFFF; }
+
+@property --peel { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.hh {
+  --ground: #FFFFFF; --paper: #F4F2F6; --ink: #17141F; --ink2: #3D3846; --muted: #5B5566;
+  --line: rgba(23, 20, 31, 0.12);
+  --tomato: #FF5A36; --sunshine: #FFC93C; --cobalt: #2F5BFF; --mint: #2ED3A0; --bubblegum: #FF8AD8;
+  --display: "Shrikhand", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --text: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --press: 150ms; --tap: 200ms; --swap: 250ms;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --wrap: 1240px;
+  --stk-shadow: drop-shadow(0 4px 5px rgba(23, 20, 31, 0.2));
+  /* The lockup: "Hip Hip" set at --F, with the candle standing in for the "!" */
+  --F: 236px;
+  --ch: calc(var(--F) * 2.635);
+  margin: 0; background: var(--ground); color: var(--ink2);
+  font: 500 18px/1.55 var(--text); -webkit-font-smoothing: antialiased;
+  position: relative; overflow-x: clip;
+}
+.hh *, .hh *::before, .hh *::after { box-sizing: border-box; }
+/* height: auto, so the width and height on each image only reserve its shape while it loads */
+.hh img { display: block; max-width: 100%; height: auto; }
+.hh a { color: inherit; }
+.hh :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 10px; }
+.hh .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hh .skip { position: absolute; left: 16px; top: -80px; z-index: 30; padding: 14px 20px; border-radius: 999px; background: var(--ink); color: var(--ground); font: 700 16px/1 var(--text); text-decoration: none; }
+.hh .skip:focus { top: 16px; }
+.hh .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.hh h2 { margin: 0; color: var(--ink); font: 400 62px/1.06 var(--display); text-wrap: balance; }
+.hh .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: 72px; }
+.hh .sec-head p { margin: 0; max-width: 44ch; font-size: 19px; }
+
+/* Buttons, as in the app */
+.hh .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 28px; border-radius: 999px; border: 2px solid var(--ink);
+  background: var(--ink); color: var(--ground); font: 700 17px/1 var(--text); text-decoration: none; white-space: nowrap;
+  cursor: pointer; transition: transform var(--press) var(--ease), box-shadow var(--press) var(--ease), translate var(--swap) var(--ease);
+}
+.hh .btn:hover { transform: translateY(-2px); }
+.hh .btn:active { transform: translateY(1px); }
+.hh .btn.sticker { background: var(--ground); color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.hh .btn.sticker:hover { box-shadow: 0 6px 0 var(--ink); }
+.hh .btn.sticker:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.hh .btn .flame { width: 14px; height: 18px; flex: none; }
+
+/* Nav */
+.hh .nav {
+  position: absolute; inset: 0 0 auto; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px var(--gutter);
+}
+.hh .wordmark { font: 400 30px/1 var(--display); color: var(--ink); text-decoration: none; padding-bottom: 4px; white-space: nowrap; }
+.hh .nav-links { display: flex; align-items: center; gap: 6px; }
+.hh .nav-links a:not(.btn) {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  color: var(--ink); font: 700 16px/1 var(--text); text-decoration: none; transition: background-color var(--tap) var(--ease);
+}
+.hh .nav-links a:not(.btn):hover { background: rgba(23, 20, 31, 0.1); }
+.hh .nav .btn { min-height: 46px; padding: 0 20px; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
+
+/* ---------- Hero: the static layout, used on the canvas and with Reduce Motion ---------- */
+.hh .hero { position: relative; }
+.hh .panel { position: relative; height: 880px; background: var(--tomato); overflow: hidden; }
+.hh .lockup { position: absolute; inset: 0; translate: calc(var(--mx, 0) * -6px) calc(var(--my, 0) * -4px); transition: translate var(--swap) var(--ease); }
+.hh .lockup-words {
+  position: absolute; z-index: 2; margin: 0;
+  left: calc(50% - var(--F) * 1.2185); top: calc(50% - var(--F) * 0.68);
+  font: 400 var(--F)/0.86 var(--display); color: var(--ink); white-space: nowrap;
+}
+.hh .lockup-words span { display: block; }
+.hh .candle {
+  position: absolute; z-index: 1;
+  left: calc(50% + var(--F) * 0.3355); top: calc(50% - var(--F) * 1.251);
+  width: calc(var(--ch) / 2); height: var(--ch);
+  transform-origin: 49% 44%;
+}
+.hh .candle-tilt { position: absolute; inset: 0; translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 8px); rotate: calc(var(--mx, 0) * 2deg); transition: translate var(--swap) var(--ease), rotate var(--swap) var(--ease); }
+.hh .candle .sprite, .hh .candle .still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hh .candle .sprite {
+  /* The frames load only where they play: see Motion */
+  background: 0 0 / 800% 100% no-repeat; opacity: 0;
+  /* The clip's smoke leaves the top of the video: let the frame's edges melt into the red */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 11%, #000 92%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 11%, #000 92%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.hh .candle .still { object-fit: cover; }
+.hh .hint { position: absolute; left: 0; right: 0; bottom: 36px; margin: 0; text-align: center; color: var(--ink); font: 700 16px/1.3 var(--text); }
+.hh .hint span { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.24); }
+.hh .hint svg { width: 14px; height: 14px; }
+/* The shutters that close the red in on the phone's screen: only when the page moves */
+.hh .shut { display: none; }
+
+/* Reveal: the headline beside the phone */
+.hh .reveal {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 48px;
+  width: min(100% - 2 * var(--gutter), var(--wrap)); margin: 0 auto; padding: 100px 0 110px;
+}
+.hh .reveal-text { max-width: 600px; }
+.hh h1 { margin: 0; color: var(--ink); font: 400 84px/1.02 var(--display); text-wrap: balance; }
+.hh .lede { margin: 26px 0 0; max-width: 33ch; color: var(--ink2); font-size: 21px; line-height: 1.5; }
+.hh .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 34px; }
+.hh .cta-note { margin: 0; color: var(--muted); font: 600 15px/1.4 var(--text); }
+.hh .phone-spot { position: relative; display: grid; place-items: center; min-height: 760px; }
+
+/* Phones: one big one in the hero, smaller ones on the cards */
+.hh .phone { padding: 6px; border-radius: 34px; background: var(--ink); }
+.hh .phone img { width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 28px; }
+.hh .hero-phone {
+  position: relative; z-index: 2; width: 330px; padding: 10px; border-radius: 56px;
+  box-shadow: 0 40px 80px -30px rgba(23, 20, 31, 0.45), 0 0 0 1px rgba(23, 20, 31, 0.6);
+}
+.hh .hero-phone img { border-radius: 46px; }
+
+/* Confetti, the app's own: pills, dots and squiggles with ink outlines */
+.hh .confetti { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.hh .bit {
+  position: absolute; left: 50%; top: 50%; width: 16px; height: 34px; margin: -17px 0 0 -8px;
+  border-radius: 8px; border: 2.5px solid var(--ink); background: var(--sunshine);
+  translate: var(--x) var(--y); rotate: var(--r);
+}
+.hh .bit.round { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; }
+.hh .bit.wave { width: 44px; height: 18px; margin: -9px 0 0 -22px; border: 0; border-radius: 0; background: none; }
+.hh .bit.wave svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hh .bit:nth-child(1) { --x: -250px; --y: -300px; --r: -24deg; background: var(--cobalt); }
+.hh .bit:nth-child(2) { --x: 230px; --y: -320px; --r: 30deg; }
+.hh .bit:nth-child(3) { --x: -300px; --y: -60px; --r: 12deg; background: var(--mint); }
+.hh .bit:nth-child(4) { --x: 280px; --y: -110px; --r: -40deg; background: var(--bubblegum); }
+.hh .bit:nth-child(5) { --x: -230px; --y: 240px; --r: 56deg; background: var(--tomato); }
+.hh .bit:nth-child(6) { --x: 260px; --y: 210px; --r: -10deg; }
+.hh .bit:nth-child(7) { --x: -120px; --y: -380px; --r: 0deg; background: var(--bubblegum); }
+.hh .bit:nth-child(8) { --x: 120px; --y: 370px; --r: 0deg; background: var(--cobalt); }
+.hh .bit:nth-child(9) { --x: -330px; --y: 120px; --r: 0deg; background: var(--sunshine); }
+.hh .bit:nth-child(10) { --x: 330px; --y: 40px; --r: 0deg; background: var(--mint); }
+.hh .bit:nth-child(11) { --x: 190px; --y: -230px; --r: -14deg; }
+.hh .bit:nth-child(12) { --x: -190px; --y: 340px; --r: 10deg; }
+.hh .bit:nth-child(13) { --x: -60px; --y: 400px; --r: 0deg; background: var(--tomato); }
+.hh .bit:nth-child(14) { --x: 350px; --y: -250px; --r: 0deg; background: var(--sunshine); }
+
+/* ---------- What's in the bag: the app's screens, stuck on, calendars first ---------- */
+.hh .bag { padding: 130px 0 150px; }
+/* The reminder: a notification beside the heading, with the next one tucked behind */
+.hh .in-head { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; margin-bottom: 84px; }
+.hh .in-head > p { flex: 1 1 100%; margin: 0; max-width: 46ch; font-size: 19px; }
+.hh .ping {
+  position: relative; flex: 0 1 430px; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start;
+  padding: 16px 20px 17px 16px; border-radius: 24px; background: #fff; color: var(--ink2);
+}
+.hh .ping img { width: 46px; height: 46px; border-radius: 11px; }
+.hh .ping-top { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 3px; color: var(--ink); font: 700 16px/1.3 var(--text); }
+.hh .ping-top span { color: var(--muted); font-weight: 600; }
+.hh .ping-text { margin: 0; color: var(--ink2); font: 500 16px/1.4 var(--text); }
+.hh .ping {
+  border: 2.5px solid var(--ink); rotate: -2deg;
+  box-shadow: 0 4px 0 var(--ink), 0 16px 0 -6px #fff, 0 16px 0 -3.5px var(--ink), 0 30px 34px -20px rgba(23, 20, 31, 0.35);
+}
+.hh .bag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 84px 34px; margin: 0; padding: 0; list-style: none; }
+.hh .bag-item { position: relative; rotate: var(--r); filter: drop-shadow(0 14px 16px rgba(23, 20, 31, 0.14)); transition: filter var(--swap) var(--ease); }
+.hh .b-big { grid-column: 1 / -1; }
+.hh .card {
+  --peel: 0px;
+  position: relative; height: 100%; padding: 10px; border-radius: 42px; background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), calc(100% - var(--peel)) 100%, 0 100%);
+  transition: --peel var(--swap) var(--ease), translate var(--swap) var(--ease);
+}
+/* The back of the sticker, folded over when a corner lifts */
+.hh .card::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: var(--peel); height: var(--peel); border-radius: 0 0 0 6px;
+  background: linear-gradient(135deg, #E7E3EC 0%, #FFFFFF 38%, #F1EEF4 50%, transparent 50%);
+  filter: drop-shadow(-4px -4px 4px rgba(23, 20, 31, 0.2));
+}
+.hh .bag-item:hover { filter: drop-shadow(0 24px 22px rgba(23, 20, 31, 0.18)); }
+.hh .bag-item:hover .card { --peel: 58px; translate: 0 -6px; }
+.hh .card-in {
+  position: relative; height: 100%; overflow: clip; display: flex; flex-direction: column; padding: 36px 34px 0;
+  border: 3px solid var(--ink); border-radius: 32px; background: var(--c); color: var(--on, var(--ink));
+}
+.hh .card h3 { margin: 0 0 10px; color: inherit; font: 400 34px/1.1 var(--display); text-wrap: balance; }
+.hh .card-in > p, .hh .big-copy > p { margin: 0 0 30px; max-width: 24ch; font-size: 17px; line-height: 1.45; }
+/* The screens, big: only the bottom edge of each phone tucks into its card */
+.hh .card-phone { flex: none; width: 262px; margin: auto auto -30px; rotate: 3deg; box-shadow: 0 30px 40px -24px rgba(23, 20, 31, 0.6); }
+.hh .b-wish .card-phone { rotate: -3deg; }
+/* Gifts: just the sheet, as it pops up in the app, with no phone around it */
+.hh .gift-sheet { flex: none; width: 336px; margin: auto; rotate: -2.5deg; filter: drop-shadow(0 26px 22px rgba(23, 20, 31, 0.3)); }
+.hh .card-stk { position: absolute; z-index: 2; width: var(--w); top: var(--t, auto); bottom: var(--b, auto); left: var(--l, auto); right: var(--rt, auto); rotate: var(--sr); filter: var(--stk-shadow); }
+.hh .b-glance { --c: var(--cobalt); --on: #fff; }
+.hh .b-sync { --c: var(--bubblegum); }
+.hh .b-gifts { --c: var(--mint); }
+.hh .b-wish { --c: var(--sunshine); }
+
+/* Every birthday at a glance: the big card across the whole bag (Ludo, 8 December) */
+.hh .b-big .card-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; min-height: 700px; padding: 0 0 0 76px; }
+.hh .big-copy { align-self: center; padding: 64px 0; }
+.hh .b-big h3 { margin-bottom: 20px; max-width: 7.4em; font-size: 76px; line-height: 0.98; }
+.hh .big-copy > p { max-width: 25ch; margin: 0; font-size: 21px; }
+.hh .big-art { position: relative; }
+.hh .big-phone { position: absolute; left: 50%; bottom: -30px; width: 304px; margin: 0 0 0 -152px; rotate: -3deg; }
+/* The card Upcoming shows when new dates turn up in the calendars (board 27h) */
+.hh .new-dates {
+  position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 14px; align-items: start;
+  width: min(100%, 420px); margin: 40px 0 0; padding: 18px 20px 18px 18px; border-radius: 28px;
+  border: 2.5px solid var(--ink); background: var(--paper); color: var(--ink); rotate: 2deg;
+  box-shadow: 0 4px 0 var(--ink), 0 30px 34px -20px rgba(23, 20, 31, 0.45);
+}
+.hh .nd-tile { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--tomato); }
+.hh .nd-tile svg { width: 23px; height: 23px; }
+.hh .nd-title { margin: 0; color: var(--ink); font: 700 19px/1.25 var(--text); }
+.hh .nd-text { margin: 3px 0 0; color: var(--muted); font: 500 16px/1.35 var(--text); }
+.hh .nd-acts { display: flex; align-items: center; gap: 4px; margin: 14px 0 0; }
+.hh .nd-look { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 15px/1 var(--text); }
+.hh .nd-later { padding: 0 14px; color: var(--muted); font: 700 15px/1 var(--text); }
+
+/* Dots for the row you swipe on phones (see Narrow screens) */
+.hh .car-dots { display: none; }
+.hh .car-dots button { position: relative; width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hh .car-dots button::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 5px; border: 2px solid var(--ink); background: var(--ground);
+  transition: width var(--tap) var(--ease), margin var(--tap) var(--ease), background-color var(--tap) var(--ease);
+}
+.hh .car-dots button[aria-current="true"]::before { width: 26px; margin-left: -13px; background: var(--ink); }
+
+/* ---------- Your year: the ring, with the month's birthdays in their rows beside it ---------- */
+.hh .year { --d: 560px; position: relative; }
+.hh .ystage {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px;
+  width: min(100% - 2 * var(--gutter), var(--wrap)); margin: 0 auto; padding: 0 0 90px;
+}
+.hh .yleft { display: grid; align-content: center; }
+.hh .year-hint { display: none; align-items: center; gap: 10px; margin: 26px 4px 0; color: var(--muted); font: 600 15px/1.3 var(--text); }
+.hh .year-hint svg { width: 16px; height: 16px; }
+
+/* The month lists, as on the app's Your year screen */
+.hh .months { display: grid; }
+.hh .month { display: none; max-width: 520px; }
+.hh .month.first { display: block; }
+.hh .m-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 4px 12px; }
+.hh .m-head h3 { margin: 0; color: var(--ink); font: 400 34px/1.15 var(--display); }
+.hh .m-head p { margin: 0; color: var(--muted); font: 600 15px/1.3 var(--text); white-space: nowrap; }
+.hh .rows { display: grid; gap: 2px; margin: 0; padding: 6px; list-style: none; border-radius: 24px; background: var(--paper); }
+.hh .row { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 18px; }
+.hh .chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 46px; height: 46px; border-radius: 13px; border: 2px solid var(--ink); background: var(--c); color: var(--on);
+}
+.hh .chip b { font: 700 18px/1 var(--text); }
+.hh .chip small { font: 700 10px/1 var(--text); letter-spacing: 0.04em; text-transform: uppercase; }
+.hh .row.bump .chip { border-style: dashed; background: color-mix(in srgb, var(--c) 45%, var(--ground)); }
+.hh .who { min-width: 0; }
+.hh .who b { display: block; color: var(--ink); font: 700 16px/1.25 var(--text); }
+.hh .who small { display: block; color: var(--muted); font: 600 14px/1.3 var(--text); }
+.hh .away { color: var(--ink2); font: 600 14px/1 var(--text); white-space: nowrap; }
+.hh .quiet { margin: 0; padding: 20px 18px; border-radius: 24px; background: var(--paper); color: var(--muted); font: 600 16px/1.4 var(--text); }
+
+/* The dial */
+.hh .dial-wrap { position: relative; flex: none; width: var(--d); height: var(--d); margin: calc(var(--d) * 0.2) calc(var(--d) * 0.15) calc(var(--d) * 0.15); }
+.hh .dial { position: absolute; inset: 0; rotate: var(--rot); }
+.hh .ticks {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(from -0.1deg, rgba(23, 20, 31, 0.42) 0deg 0.2deg, transparent 0.2deg 0.98630137deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--d) * 0.034), #000 calc(100% - var(--d) * 0.034 + 1px));
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--d) * 0.034), #000 calc(100% - var(--d) * 0.034 + 1px));
+}
+.hh .dial::before { content: ""; position: absolute; inset: calc(var(--d) * 0.034); border-radius: 50%; border: 2px solid var(--ink); }
+.hh .mt, .hh .ml, .hh .pd { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)); }
+.hh .mt { --rad: calc(var(--d) * 0.47); width: 2px; height: calc(var(--d) * 0.06); border-radius: 1px; background: var(--ink); }
+.hh .ml { --rad: calc(var(--d) * 0.395); color: var(--muted); font: 700 calc(var(--d) * 0.03)/1 var(--text); white-space: nowrap; }
+.hh .pd { --rad: calc(var(--d) * 0.565); width: calc(var(--d) * 0.054); height: calc(var(--d) * 0.054); }
+.hh .pd.r2 { --rad: calc(var(--d) * 0.634); }
+.hh .pd i { position: absolute; inset: 0; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--c); }
+.hh .pd.bump i { border-style: dashed; background: color-mix(in srgb, var(--c) 45%, var(--ground)); }
+.hh .marker { position: absolute; left: 50%; top: calc(var(--d) * -0.17); width: 2.5px; height: calc(var(--d) * 0.205); margin-left: -1.25px; border-radius: 2px; background: var(--ink); }
+.hh .marker::before { content: ""; position: absolute; left: 50%; top: 0; width: calc(var(--d) * 0.034); height: calc(var(--d) * 0.026); translate: -50% -85%; background: var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.hh .centre { position: absolute; inset: 24%; display: grid; place-content: center; gap: calc(var(--d) * 0.01); text-align: center; }
+.hh .cm, .hh .cn { display: grid; margin: 0; }
+.hh .cm > span, .hh .cn > span { grid-area: 1 / 1; }
+.hh .cm > span > span, .hh .cn > span > span { display: block; }
+.hh .cm { color: var(--ink); font: 400 calc(var(--d) * 0.076)/1.15 var(--display); }
+.hh .cn { color: var(--muted); font: 600 calc(var(--d) * 0.032)/1.2 var(--text); }
+.hh .hero-dial .cm > span:not(:first-child), .hh .hero-dial .cn > span:not(:first-child) { visibility: hidden; }
+
+/* ---------- Who's next ---------- */
+.hh .next { position: relative; padding: 130px 0 110px; overflow: hidden; background: var(--paper); }
+.hh .garland { position: relative; width: 2240px; height: 250px; margin-top: 30px; }
+.hh .string { position: absolute; left: 0; top: 0; width: 2240px; height: 140px; overflow: visible; }
+.hh .string path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.hh .string circle { fill: var(--tomato); stroke: var(--ink); stroke-width: 2.5; }
+.hh .flags { position: absolute; left: 0; top: 40px; margin: 0; padding: 0; list-style: none; }
+.hh .flag {
+  position: absolute; left: var(--fx); top: var(--fy); width: 164px; height: 150px; margin-left: -82px;
+  display: grid; align-content: start; justify-items: center; gap: 2px; padding: 16px 12px 0; isolation: isolate;
+  transform-origin: 50% 0; rotate: var(--fr); color: var(--on); text-align: center;
+}
+.hh .flag svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; }
+.hh .flag path { fill: var(--c); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.hh .flag.bump path { fill: color-mix(in srgb, var(--c) 45%, #fff); stroke-dasharray: 9 6; }
+.hh .flag.bump { color: var(--ink); }
+.hh .flag b { font: 400 27px/1.15 var(--display); }
+.hh .flag span { font: 700 15px/1.2 var(--text); }
+.hh .flag small { font: 600 13px/1.25 var(--text); opacity: 0.85; }
+
+/* ---------- A wish, ready on the day ---------- */
+.hh .wish { padding: 150px 0; }
+.hh .wish-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.hh .wish-copy p { margin: 22px 0 0; max-width: 38ch; font-size: 19px; }
+.hh .tones { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 0; padding: 0; border: 0; }
+.hh .tones label {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 2px solid var(--ink);
+  background: var(--ground); color: var(--ink); font: 700 17px/1 var(--text); cursor: pointer; user-select: none;
+  box-shadow: 0 4px 0 var(--ink); transition: transform var(--press) var(--ease), box-shadow var(--press) var(--ease), background-color var(--tap) var(--ease), color var(--tap) var(--ease);
+}
+.hh .tones label:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+.hh .tones label:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.hh .tones input:checked + label { background: var(--ink); color: #fff; }
+.hh .tones input:focus-visible + label { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.hh .bubble-wrap { position: relative; margin: 0; padding: 30px 0 60px 30px; }
+.hh .bubble-for { margin: 0 0 18px; color: var(--muted); font: 600 15px/1.3 var(--text); }
+.hh .bubble {
+  position: relative; min-height: 250px; padding: 38px 76px 70px 40px; border: 3px solid var(--ink); border-radius: 40px; background: var(--sunshine);
+  box-shadow: 0 28px 44px -26px rgba(23, 20, 31, 0.5);
+}
+.hh .bubble::before { content: ""; position: absolute; left: 64px; bottom: -36px; width: 48px; height: 39px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.hh .bubble::after { content: ""; position: absolute; left: 67px; bottom: -28px; width: 37px; height: 31px; background: var(--sunshine); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.hh .w { display: none; margin: 0; color: var(--ink); font: 700 30px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: pretty; }
+.hh:has(#hh-warm:checked) .w-warm, .hh:has(#hh-funny:checked) .w-funny, .hh:has(#hh-short:checked) .w-short { display: block; animation: restick var(--swap) var(--ease) both; }
+@keyframes restick { from { opacity: 0; scale: 0.97; translate: 0 6px; } }
+.hh .written { position: absolute; left: 28px; bottom: 22px; display: inline-flex; padding: 7px 14px; border-radius: 999px; background: var(--mint); color: var(--ink); font: 700 14px/1.2 var(--text); }
+.hh .w-stk { position: absolute; filter: var(--stk-shadow); }
+.hh .w-popper { right: -40px; top: -34px; width: 140px; rotate: 12deg; }
+.hh .w-cupcake { right: 40px; bottom: 0; width: 120px; rotate: -8deg; }
+
+/* ---------- Privacy ---------- */
+.hh .privacy { padding: 120px 0; background: var(--paper); }
+.hh .privacy-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 64px; align-items: center; }
+.hh .privacy p { margin: 22px 0 0; max-width: 46ch; font-size: 19px; }
+.hh .privacy a { color: var(--cobalt); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.hh .badges { display: flex; gap: 34px; margin: 0; padding: 0 14px; list-style: none; }
+.hh .badge {
+  position: relative; isolation: isolate; width: 184px; height: 184px; display: grid; place-content: center; justify-items: center; gap: 4px;
+  rotate: var(--r); color: var(--ink); text-align: center; transition: transform var(--tap) var(--ease);
+}
+.hh .badge svg { position: absolute; inset: -12px; z-index: -1; width: calc(100% + 24px); height: calc(100% + 24px); overflow: visible; filter: drop-shadow(0 10px 12px rgba(23, 20, 31, 0.16)); }
+.hh .badge .edge { fill: #fff; stroke: #fff; stroke-width: 22; stroke-linejoin: round; }
+.hh .badge .face { fill: var(--c); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.hh .badge b { color: #fff; font: 400 80px/0.95 var(--display); -webkit-text-stroke: 0.06em var(--ink); paint-order: stroke fill; }
+.hh .badge span { max-width: 10ch; font: 700 15px/1.2 var(--text); }
+.hh .badge:hover { transform: translateY(-4px) rotate(calc(var(--r) * -2)); }
+.hh .badges li:nth-child(1) { --c: var(--sunshine); --r: -7deg; }
+.hh .badges li:nth-child(2) { --c: var(--mint); --r: 5deg; margin-top: 40px; }
+.hh .badges li:nth-child(3) { --c: var(--bubblegum); --r: -3deg; }
+
+/* ---------- Closing: back to the red, and the candle ---------- */
+.hh .closing { position: relative; overflow: hidden; background: var(--tomato); }
+.hh .closing-in { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px; padding: 80px 0; }
+.hh .closing .small-candle { width: 180px; height: 360px; object-fit: cover; }
+.hh .closing h2 { max-width: 13ch; font-size: 88px; line-height: 0.98; }
+.hh .closing p { margin: 20px 0 0; color: var(--ink); font-size: 20px; }
+.hh .closing .cta-row { margin-top: 30px; }
+.hh .burst { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.hh .burst .bit { opacity: 0; translate: 0 0; rotate: 0deg; }
+.hh .burst.go .bit { animation: pop 700ms var(--ease) forwards; }
+@keyframes pop {
+  0% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 0.4; }
+  70% { opacity: 1; }
+  100% { opacity: 0; translate: calc(var(--x) * 0.55) calc(var(--y) * 0.55 + 60px); rotate: var(--r); scale: 1; }
+}
+
+/* Footer */
+.hh .foot { border-top: 1px solid var(--line); }
+.hh .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; padding: 34px 0 44px; color: var(--muted); font: 600 15px/1.4 var(--text); }
+.hh .foot-in p { margin: 0; }
+.hh .foot .wordmark { font-size: 22px; }
+.hh .foot-links { display: flex; gap: 22px; }
+.hh .foot-links a { color: var(--ink); text-decoration: none; }
+.hh .foot-links a:hover { text-decoration: underline; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1000px) {
+  .hh .nav-links a:not(.btn) { display: none; }
+  .hh .sec-head, .hh .wish-in, .hh .privacy-in { grid-template-columns: 1fr; }
+  .hh h2 { font-size: 46px; }
+  /* The screens sit in a row you swipe, with dots to follow */
+  .hh .bag-grid {
+    display: flex; gap: 16px; margin-inline: calc(var(--gutter) * -1); padding: 64px var(--gutter) 30px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .hh .bag-grid::-webkit-scrollbar { display: none; }
+  .hh .bag-item { flex: 0 0 min(86%, 360px); scroll-snap-align: start; }
+  .hh .card-in, .hh .b-big .card-in { display: flex; min-height: 0; padding: 30px 24px 0; }
+  .hh .card h3, .hh .b-big h3 { margin-bottom: 8px; max-width: none; padding-right: 30px; font-size: 28px; line-height: 1.1; }
+  .hh .card-in > p, .hh .big-copy > p { margin: 0 0 24px; font-size: 16px; }
+  .hh .big-copy, .hh .big-art { display: contents; }
+  .hh .new-dates { display: none; }
+  .hh .card-phone, .hh .big-phone { position: relative; left: auto; bottom: auto; width: 212px; margin: auto auto -96px; }
+  .hh .gift-sheet { width: 100%; margin: auto 0; }
+  .hh .card-stk { scale: 0.75; right: 4px !important; left: auto !important; }
+  .hh .b-gifts .card-stk { top: -62px; bottom: auto; }
+  .hh .car-dots { display: flex; justify-content: center; gap: 2px; }
+  .hh .year { --d: min(64vw, 520px); }
+  .hh .ystage { grid-template-columns: 1fr; justify-items: center; }
+  .hh .yleft { justify-self: stretch; }
+  .hh .badges { flex-wrap: wrap; }
+}
+@media (max-width: 900px) {
+  .hh { --F: min(26vw, 170px); }
+  .hh .panel { height: calc(var(--F) * 3.7); }
+  .hh .reveal { grid-template-columns: 1fr; padding: 70px 0; }
+  .hh h1 { font-size: 56px; }
+  .hh .phone-spot { min-height: 640px; }
+  .hh .closing-in { grid-template-columns: 1fr; }
+  .hh .closing h2 { font-size: 56px; }
+  .hh .closing .small-candle { width: 120px; height: 240px; }
+}
+@media (max-width: 700px) {
+  .hh .wish { padding: 110px 0; }
+  .hh .bubble { padding: 30px 28px 70px; }
+  .hh .w { font-size: 24px; }
+  .hh .bubble-wrap { padding-left: 0; }
+  .hh .bubble-for { padding-right: 96px; }
+  .hh .w-popper { width: 92px; right: -4px; top: -6px; }
+  .hh .w-cupcake { display: none; }
+  .hh .garland { scale: 0.8; transform-origin: 0 0; margin-bottom: -50px; }
+  .hh .badge { width: 150px; height: 150px; }
+  .hh .badge b { font-size: 64px; }
+  .hh .badges li:nth-child(2) { margin-top: 0; }
+}
+@media (max-width: 520px) {
+  .hh .wordmark { font-size: 24px; }
+  .hh .nav .btn { min-height: 40px; padding: 0 14px; font-size: 13px; }
+  .hh h1 { font-size: 46px; }
+  .hh h2 { font-size: 40px; }
+  .hh .hero-phone { width: 280px; }
+  .hh .row { gap: 10px; padding-right: 10px; }
+  .hh .away { font-size: 13px; }
+  .hh .closing h2 { font-size: 48px; }
+}
+
+/* ---------- Motion: a real window that scrolls ---------- */
+@media (prefers-reduced-motion: no-preference) {
+@supports (animation-timeline: view()) {
+  .hh:not(.is-static) {
+    --F: min(31vh, 18vw);
+    --sh: min(76vh, 720px);
+    --sw: calc(var(--sh) * 0.4603);
+    --px: 66%;
+    --py: 50%;
+    --ty: -50%;
+    --ch1: calc(var(--ch) * 1.15);
+    --ch2: calc(var(--sh) * 0.3515);
+    --c1x: calc(50% - var(--ch1) * 0.2465);
+    --c1y: calc(50% - var(--F) * 0.084 - var(--ch1) * 0.443);
+    /* Where the phone's screen sits, in the stage's own units (the stage is a container) */
+    --pxq: 66cqw; --pyq: 50cqh;
+    --hx: calc(var(--pxq) - var(--sw) / 2); --hr: calc(var(--pxq) + var(--sw) / 2);
+    --hy: calc(var(--pyq) - var(--sh) / 2); --hb: calc(var(--pyq) + var(--sh) / 2);
+    /* The candle's first and last places, as moves from where it stands at its biggest */
+    --c0dx: calc(var(--F) * 0.3355 + var(--ch1) * 0.2465);
+    --c0dy: calc(var(--ch1) * 0.443 - var(--F) * 1.167);
+    --c2dx: calc(var(--pxq) - 50cqw + (var(--ch1) - var(--ch2)) * 0.2465);
+    --c2dy: calc(var(--pyq) - 50cqh + var(--F) * 0.084 + var(--ch1) * 0.443 - var(--sh) * 0.322 - var(--ch2) * 0.066);
+    --c2s: tan(atan2(var(--ch2), var(--ch1)));
+  }
+
+  /* One pinned stage: the candle is blown out, then the red shrinks into the app */
+  .hh:not(.is-static) .hero { height: 440vh; view-timeline: --hero block; }
+  .hh:not(.is-static) .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--ground); container-type: size; }
+  /* The panel keeps the candle in its own layer, under the shutters */
+  .hh:not(.is-static) .panel { position: absolute; inset: 0; height: auto; isolation: isolate; }
+  /* The red shrinks into the phone's screen: white shutters slide in from each side and the
+     corners round off as they meet. They're moved, never redrawn, so they keep up with the scroll. */
+  .hh:not(.is-static) .shut { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .hh:not(.is-static) .shut i {
+    position: absolute; width: 100%; height: 100%; background: var(--ground);
+    animation: linear both; animation-timeline: --hero; animation-range: contain 50% contain 72%;
+  }
+  .hh:not(.is-static) .shut .t { left: 0; bottom: 100%; animation-name: shut-t; }
+  .hh:not(.is-static) .shut .b { left: 0; top: 100%; animation-name: shut-b; }
+  .hh:not(.is-static) .shut .l { right: 100%; top: 0; animation-name: shut-l; }
+  .hh:not(.is-static) .shut .r { left: 100%; top: 0; animation-name: shut-r; }
+  @keyframes shut-t { to { translate: 0 var(--hy); } }
+  @keyframes shut-b { to { translate: 0 calc(var(--hb) - 100cqh); } }
+  @keyframes shut-l { to { translate: var(--hx) 0; } }
+  @keyframes shut-r { to { translate: calc(var(--hr) - 100cqw) 0; } }
+  /* A corner is white beyond a 46px quarter circle, and tucks 6px under the shutters beside it */
+  .hh:not(.is-static) .shut .c { --R: 46px; --o: 6px; width: calc(var(--R) + var(--o)); height: calc(var(--R) + var(--o)); animation-name: corner; }
+  .hh:not(.is-static) .shut .tl {
+    left: calc(var(--o) * -1); top: calc(var(--o) * -1); transform-origin: var(--o) var(--o); --to: var(--hx) var(--hy);
+    background: radial-gradient(circle at 100% 100%, transparent var(--R), var(--ground) calc(var(--R) + 0.75px));
+  }
+  .hh:not(.is-static) .shut .tr {
+    left: calc(100% - var(--R)); top: calc(var(--o) * -1); transform-origin: var(--R) var(--o); --to: calc(var(--hr) - 100cqw) var(--hy);
+    background: radial-gradient(circle at 0% 100%, transparent var(--R), var(--ground) calc(var(--R) + 0.75px));
+  }
+  .hh:not(.is-static) .shut .bl {
+    left: calc(var(--o) * -1); top: calc(100% - var(--R)); transform-origin: var(--o) var(--R); --to: var(--hx) calc(var(--hb) - 100cqh);
+    background: radial-gradient(circle at 100% 0%, transparent var(--R), var(--ground) calc(var(--R) + 0.75px));
+  }
+  .hh:not(.is-static) .shut .br {
+    left: calc(100% - var(--R)); top: calc(100% - var(--R)); transform-origin: var(--R) var(--R); --to: calc(var(--hr) - 100cqw) calc(var(--hb) - 100cqh);
+    background: radial-gradient(circle at 0% 0%, transparent var(--R), var(--ground) calc(var(--R) + 0.75px));
+  }
+  @keyframes corner { from { scale: 0.01; opacity: 0; } 8% { opacity: 1; } to { scale: 1; translate: var(--to); } }
+  .hh:not(.is-static) .lockup-words span { animation: word-out linear both; animation-timeline: --hero; animation-range: contain 7% contain 21%; }
+  .hh:not(.is-static) .lockup-words span + span { animation-range: contain 9% contain 23%; }
+  @keyframes word-out { to { translate: -48vw 0; opacity: 0; } }
+  /* The candle is laid out once, at its biggest, then moved and scaled: the scroll never resizes it */
+  .hh:not(.is-static) .candle {
+    left: var(--c1x); top: var(--c1y); width: calc(var(--ch1) / 2); height: var(--ch1); transform-origin: 0 0;
+    animation: candle-move linear both, fade-out linear both;
+    animation-timeline: --hero, --hero;
+    animation-range: contain 7% contain 72%, contain 68% contain 73%;
+  }
+  @keyframes candle-move {
+    0% { translate: var(--c0dx) var(--c0dy); scale: 0.869565; }
+    28%, 66% { translate: 0 0; scale: 1; }
+    100% { translate: var(--c2dx) var(--c2dy); scale: var(--c2s); }
+  }
+  /* The 48 frames, a row of 8 at a time: each row is its own image (see make_sprite.py) */
+  .hh:not(.is-static) .candle .sprite {
+    opacity: 1;
+    animation: spx 1s steps(8, jump-none) 6 both, rows 1s linear both;
+    animation-timeline: --hero, --hero;
+    animation-range: contain 17% contain 50%, contain 17% contain 50%;
+  }
+  .hh:not(.is-static) .candle .still { animation: fade-out linear both; animation-timeline: --hero; animation-range: contain 16% contain 17%; }
+  @keyframes spx { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+  @keyframes rows {
+    0%, 16.66% { background-image: url("candle/candle-row-1.webp"); }
+    16.67%, 33.33% { background-image: url("candle/candle-row-2.webp"); }
+    33.34%, 49.99% { background-image: url("candle/candle-row-3.webp"); }
+    50%, 66.66% { background-image: url("candle/candle-row-4.webp"); }
+    66.67%, 83.33% { background-image: url("candle/candle-row-5.webp"); }
+    83.34%, 100% { background-image: url("candle/candle-row-6.webp"); }
+  }
+  @keyframes rows-sm {
+    0%, 16.66% { background-image: url("candle/candle-row-sm-1.webp"); }
+    16.67%, 33.33% { background-image: url("candle/candle-row-sm-2.webp"); }
+    33.34%, 49.99% { background-image: url("candle/candle-row-sm-3.webp"); }
+    50%, 66.66% { background-image: url("candle/candle-row-sm-4.webp"); }
+    66.67%, 83.33% { background-image: url("candle/candle-row-sm-5.webp"); }
+    83.34%, 100% { background-image: url("candle/candle-row-sm-6.webp"); }
+  }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes fade-in { from { opacity: 0; } }
+  /* The stage is as tall as the screen with Safari's bars tucked away (100vh): lift the hint by the bars,
+     which are showing when the page opens. On a computer the two heights are the same. */
+  .hh:not(.is-static) .hint {
+    bottom: calc(36px + 100lvh - 100svh);
+    animation: fade-out linear both; animation-timeline: --hero; animation-range: contain 0% contain 5%;
+  }
+
+  .hh:not(.is-static) .reveal { position: absolute; inset: 0; width: auto; margin: 0; padding: 0; display: block; pointer-events: none; }
+  .hh:not(.is-static) .reveal-text {
+    position: absolute; left: max(var(--gutter), calc(50% - 620px)); top: 50%; translate: 0 var(--ty);
+    width: min(44vw, 580px); pointer-events: auto;
+    animation: text-in linear both; animation-timeline: --hero; animation-range: contain 78% contain 92%;
+  }
+  .hh:not(.is-static) h1 { font-size: clamp(48px, 5.6vw, 84px); }
+  @keyframes text-in { from { opacity: 0; translate: 0 calc(var(--ty) + 48px); } }
+  .hh:not(.is-static) .phone-spot { position: absolute; inset: 0; min-height: 0; display: block; }
+  .hh:not(.is-static) .hero-phone {
+    position: absolute; left: calc(var(--px) - var(--sw) / 2 - 10px); top: calc(var(--py) - var(--sh) / 2 - 10px);
+    width: calc(var(--sw) + 20px);
+    /* The bezel and its shadow fade in as a layer of their own */
+    background: none; box-shadow: none; isolation: isolate;
+  }
+  .hh:not(.is-static) .hero-phone::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: var(--ink); box-shadow: 0 40px 80px -30px rgba(23, 20, 31, 0.45), 0 0 0 1px rgba(23, 20, 31, 0.6);
+    animation: bezel-in linear both; animation-timeline: --hero; animation-range: contain 66% contain 77%;
+  }
+  .hh:not(.is-static) .hero-phone img {
+    height: var(--sh); aspect-ratio: auto;
+    animation: fade-in linear both; animation-timeline: --hero; animation-range: contain 66% contain 72%;
+  }
+  @keyframes bezel-in { 0%, 35% { opacity: 0; } }
+  .hh:not(.is-static) .confetti { inset: auto; left: var(--px); top: var(--py); width: 0; height: 0; }
+  .hh:not(.is-static) .confetti .bit { animation: burst linear both; animation-timeline: --hero; animation-range: contain 71% contain 90%; }
+  @keyframes burst { 0% { opacity: 0; translate: 0 0; rotate: 0deg; scale: 0.3; } 12% { opacity: 1; } }
+
+  /* Each card sticks on as it scrolls in */
+  .hh:not(.is-static) .bag-item, .hh:not(.is-static) .badge {
+    animation: stick-on linear both; animation-timeline: view(); animation-range: entry 0% entry 80%;
+  }
+  .hh:not(.is-static) .b-gifts, .hh:not(.is-static) .b-wish { animation-range: entry 12% entry 92%; }
+  /* The big card sticks on more gently, and the new dates card drops in as it does on Upcoming */
+  .hh:not(.is-static) .b-big { animation-name: stick-on-wide; view-timeline: --big block; }
+  @keyframes stick-on-wide {
+    from { opacity: 0; scale: 1.04; translate: 0 60px; rotate: calc(var(--r) + 2deg); }
+    40% { opacity: 1; }
+    to { opacity: 1; scale: 1; translate: 0 0; rotate: var(--r); }
+  }
+  .hh:not(.is-static) .new-dates { animation: drop-in linear both; animation-timeline: --big; animation-range: entry 60% cover 45%; }
+  @keyframes drop-in { from { opacity: 0; translate: 0 -40px; rotate: -4deg; } 45% { opacity: 1; } }
+
+  /* The reminder drops in, as notifications do */
+  .hh:not(.is-static) .ping { animation: ping-in linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+  @keyframes ping-in { from { opacity: 0; translate: 0 -28px; scale: 0.96; } }
+  @keyframes stick-on {
+    from { opacity: 0; scale: 1.14; translate: 0 70px; rotate: calc(var(--r) + 7deg); }
+    40% { opacity: 1; }
+    to { opacity: 1; scale: 1; translate: 0 0; rotate: var(--r); }
+  }
+
+  /* Your year: the ring turns through the months while their rows change beside it */
+  .hh:not(.is-static) .year { --d: min(60vh, 40vw); height: 560vh; view-timeline: --year block; }
+  .hh:not(.is-static) .ystage {
+    position: sticky; top: 0; height: 100vh; width: auto; margin: 0; overflow: hidden;
+    padding: 0 max(var(--gutter), calc(50% - 620px));
+    grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: 40px;
+  }
+  .hh:not(.is-static) .months { pointer-events: none; }
+  /* A month comes in as a whole and leaves as its parts move off: one animation to an element,
+     as two on the same element would keep both off the compositor */
+  .hh:not(.is-static) .month {
+    display: block; grid-area: 1 / 1; align-self: center;
+    animation: m-in linear both; animation-timeline: --year;
+    animation-range: contain calc(var(--p0) - 1%) contain calc(var(--p0) + 1%);
+  }
+  .hh:not(.is-static) .month > * {
+    animation: m-out linear forwards; animation-timeline: --year;
+    animation-range: contain calc(var(--p1) - 1%) contain calc(var(--p1) + 1%);
+  }
+  /* December is there from the start; November stays at the end */
+  .hh:not(.is-static) .month.first, .hh:not(.is-static) .month.last > * { animation: none; }
+  @keyframes m-in { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes m-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -24px; } }
+  .hh:not(.is-static) .year-hint { display: flex; animation: fade-out linear both; animation-timeline: --year; animation-range: contain 9% contain 13%; }
+  .hh:not(.is-static) .hero-dial { justify-self: center; }
+  .hh:not(.is-static) .hero-dial .dial { animation: turn linear both; animation-timeline: --year; animation-range: contain 0% contain 100%; }
+  @keyframes turn {
+    0%, 12% { rotate: -2.959deg; }
+    30% { rotate: -30.575deg; }
+    42% { rotate: -61.151deg; }
+    52% { rotate: -88.767deg; }
+    62% { rotate: -119.342deg; }
+    65% { rotate: -148.932deg; }
+    68% { rotate: -179.507deg; }
+    71% { rotate: -209.096deg; }
+    74% { rotate: -239.671deg; }
+    77% { rotate: -270.247deg; }
+    80% { rotate: -299.836deg; }
+    83% { rotate: -330.411deg; }
+    95%, 100% { rotate: -359.014deg; }
+  }
+  /* The same in the ring's centre: each name comes in on its outer span and leaves on its inner one */
+  .hh:not(.is-static) .hero-dial .cm > span, .hh:not(.is-static) .hero-dial .cn > span {
+    visibility: visible;
+    animation: c-in linear both; animation-timeline: --year;
+    animation-range: contain calc(var(--p0) - 0.8%) contain calc(var(--p0) + 0.8%);
+  }
+  .hh:not(.is-static) .hero-dial .cm > span > span, .hh:not(.is-static) .hero-dial .cn > span > span {
+    animation: c-out linear forwards; animation-timeline: --year;
+    animation-range: contain calc(var(--p1) - 0.8%) contain calc(var(--p1) + 0.8%);
+  }
+  .hh:not(.is-static) .hero-dial .cm > span:first-child, .hh:not(.is-static) .hero-dial .cn > span:first-child,
+  .hh:not(.is-static) .hero-dial .cm > span:last-child > span, .hh:not(.is-static) .hero-dial .cn > span:last-child > span { animation: none; }
+  @keyframes c-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes c-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -12px; } }
+  /* Whoever passes the marker gets a nudge, on the ring and in the list */
+  .hh:not(.is-static) .hero-dial .pd i { animation: dot-hit linear both; animation-timeline: --year; animation-range: contain calc(var(--hit) - 1.6%) contain calc(var(--hit) + 1.6%); }
+  @keyframes dot-hit { 50% { scale: 1.55; } }
+  .hh:not(.is-static) .month .row::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0;
+    background: var(--ground); box-shadow: 0 10px 24px -14px rgba(23, 20, 31, 0.45);
+    animation: row-hit linear both; animation-timeline: --year; animation-range: contain calc(var(--hit) - 1.6%) contain calc(var(--hit) + 1.6%);
+  }
+  @keyframes row-hit { 50% { opacity: 1; } }
+
+  /* The bunting runs past as you scroll, and the flags swing */
+  .hh:not(.is-static) .next { view-timeline: --bunt block; }
+  .hh:not(.is-static) .garland { animation: pull linear both; animation-timeline: --bunt; animation-range: cover 12% cover 88%; }
+  @keyframes pull { from { translate: 4vw 0; } to { translate: calc(100vw - 2240px - 4vw) 0; } }
+  .hh:not(.is-static) .flag { animation: swing-a linear both; animation-timeline: --bunt; animation-range: cover 0% cover 100%; }
+  .hh:not(.is-static) .flag:nth-child(even) { animation-name: swing-b; }
+  @keyframes swing-a { 0% { rotate: calc(var(--fr) + 6deg); } 30% { rotate: calc(var(--fr) - 5deg); } 60% { rotate: calc(var(--fr) + 3deg); } 100% { rotate: var(--fr); } }
+  @keyframes swing-b { 0% { rotate: calc(var(--fr) - 6deg); } 30% { rotate: calc(var(--fr) + 5deg); } 60% { rotate: calc(var(--fr) - 3deg); } 100% { rotate: var(--fr); } }
+
+  @media (max-width: 1000px) {
+    /* In the row you swipe, the cards stay put */
+    .hh:not(.is-static) .bag-item { animation: none; }
+    .hh:not(.is-static) .year { --d: min(52vw, 28vh); }
+    .hh:not(.is-static) .ystage { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: stretch; gap: 0; }
+    .hh:not(.is-static) .hero-dial { order: -1; }
+    .hh:not(.is-static) .year-hint { display: none; }
+  }
+  @media (max-width: 900px) {
+    .hh:not(.is-static) { --F: min(28vw, 24vh); --sh: min(50vh, 480px); --px: 50%; --py: 34%; --pxq: 50cqw; --pyq: 34cqh; --ty: 0px; }
+    .hh:not(.is-static) .candle .sprite { animation-name: spx, rows-sm; }
+    .hh:not(.is-static) .reveal-text { left: var(--gutter); right: var(--gutter); top: auto; bottom: 4vh; width: auto; }
+    .hh:not(.is-static) .reveal-text .cta-note { display: none; }
+    .hh:not(.is-static) h1 { font-size: 36px; }
+    .hh:not(.is-static) .lede { margin-top: 10px; max-width: none; font-size: 16px; line-height: 1.45; }
+    .hh:not(.is-static) .cta-row { margin-top: 16px; }
+    .hh:not(.is-static) .confetti { scale: 0.62; }
+  }
+}
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh *, .hh *::before, .hh *::after { transition-duration: 0s !important; }
+  .hh .w { animation: none !important; }
+}

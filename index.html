@@ -3,116 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hip Hip! · Every birthday in your life</title>
-<meta name="description" content="Hip Hip! remembers birthdays and due dates, suggests gifts that suit each age and has a wish ready on the day. Everything stays on your iPhone.">
-<meta name="theme-color" content="#FFFFFF">
-<meta property="og:title" content="Hip Hip!">
+<title>Hip Hip! · Never forget a birthday</title>
+<meta name="description" content="Hip Hip! remembers birthdays and due dates, has gift ideas that suit each child’s age and a wish ready on the day. Your people stay on your iPhone.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FF5A36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hip Hip!">
+<meta property="og:url" content="https://hiphipapp.com/">
+<meta property="og:title" content="Hip Hip! · Never forget a birthday">
 <meta property="og:description" content="Every birthday in your life, including the ones that haven’t happened yet.">
+<meta property="og:image" content="https://hiphipapp.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hip Hip!, with a lit birthday candle for the exclamation mark">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hiphipapp.com/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<link rel="preload" href="fonts/Shrikhand-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/DMSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/candle/candle-still.webp" as="image">
+<link rel="preload" href="assets/candle/candle-row-1.webp" as="image" media="(min-width: 901px) and (prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/candle/candle-row-sm-1.webp" as="image" media="(max-width: 900px) and (prefers-reduced-motion: no-preference)">
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/home.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <a class="wordmark" href="index.html" aria-current="page">Hip Hip!</a>
-  <nav class="nav" aria-label="Site">
-    <a href="privacy/index.html">Privacy</a>
-    <a href="support/index.html">Help</a>
-  </nav>
-</header>
-
-<main id="main" class="page">
-  <div class="home">
-    <div>
-      <h1>Every birthday in your life, including the ones that haven’t happened yet</h1>
-      <p class="lede">Hip Hip! remembers birthdays and due dates, suggests gifts that suit each age and has a wish ready on the day.</p>
-      <div class="soon">
-        <!-- When Hip Hip! is live, swap this pill for Apple's App Store badge, linked to the listing. -->
-        <span class="pill">Coming soon to iPhone</span>
-        <p>Everything stays on your phone.</p>
-      </div>
-    </div>
-
-    <div>
-      <button class="candle" type="button" aria-label="Blow out the candle" aria-describedby="candle-note">
-        <svg viewBox="0 0 360 400" role="presentation" focusable="false">
-          <circle cx="180" cy="234" r="150" fill="#17141F"/>
-          <circle cx="180" cy="228" r="150" fill="#FF8AD8" stroke="#17141F" stroke-width="3"/>
-          <g class="bits">
-            <rect class="bit" x="172" y="86" width="12" height="28" rx="6" fill="#2F5BFF" stroke="#17141F" stroke-width="2" style="--dx:-96px;--dy:-34px;--r:-30deg"/>
-            <circle class="bit" cx="180" cy="100" r="8" fill="#2ED3A0" stroke="#17141F" stroke-width="2" style="--dx:92px;--dy:-48px"/>
-            <circle class="bit" cx="180" cy="100" r="6" fill="#FFFFFF" stroke="#17141F" stroke-width="2" style="--dx:-60px;--dy:-82px"/>
-            <rect class="bit" x="172" y="86" width="12" height="28" rx="6" fill="#FFC93C" stroke="#17141F" stroke-width="2" style="--dx:118px;--dy:6px;--r:40deg"/>
-            <path class="bit" d="M162 100c6-8 12-8 18 0s12 8 18 0" fill="none" stroke="#FF5A36" stroke-width="5" stroke-linecap="round" style="--dx:40px;--dy:-92px;--r:-12deg"/>
-            <circle class="bit" cx="180" cy="100" r="7" fill="#FF5A36" stroke="#17141F" stroke-width="2" style="--dx:-120px;--dy:18px"/>
-          </g>
-          <text x="180" y="338" text-anchor="middle" font-family="Shrikhand, ui-rounded, sans-serif" font-size="250" fill="#FFC93C" stroke="#17141F" stroke-width="7" stroke-linejoin="round" paint-order="stroke">3</text>
-          <line x1="190" y1="134" x2="190" y2="112" stroke="#17141F" stroke-width="5" stroke-linecap="round"/>
-          <path class="smoke" d="M190 100c-8-10 8-16 0-28" fill="none" stroke="#5B5566" stroke-width="4" stroke-linecap="round"/>
-          <g class="flame">
-            <path d="M190 52c14 16 21 28 21 39a21 21 0 0 1-42 0c0-11 7-23 21-39z" fill="#FF5A36" stroke="#17141F" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M190 74c7 8 10 14 10 19a10 10 0 0 1-20 0c0-5 3-11 10-19z" fill="#FFC93C"/>
-          </g>
-        </svg>
-      </button>
-      <p class="candle-note" id="candle-note" aria-live="polite">Tap the candle to blow it out</p>
-    </div>
-  </div>
-
-  <ul class="points">
-    <li>
-      <span class="dot" style="background:#FF5A36" aria-hidden="true"></span>
-      <div>
-        <h2>Bumps become birthdays</h2>
-        <p>Add a friend’s due date. When the baby arrives, it becomes their first birthday.</p>
-      </div>
-    </li>
-    <li>
-      <span class="dot" style="background:#FFC93C" aria-hidden="true"></span>
-      <div>
-        <h2>Ages that mean something</h2>
-        <p>Every child’s page knows what their next age means for gifts.</p>
-      </div>
-    </li>
-    <li>
-      <span class="dot" style="background:#2ED3A0" aria-hidden="true"></span>
-      <div>
-        <h2>Private by design</h2>
-        <p>No account, no ads, no tracking. Your people stay on your phone. <a href="privacy/index.html">How it works</a></p>
-      </div>
-    </li>
-  </ul>
-</main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <a class="wordmark" href="index.html">Hip Hip!</a>
-    <p>Made in the UK. No ads, no tracking.</p>
-    <nav class="foot-links" aria-label="Footer">
+<div class="hh">
+  <a class="skip" href="#inside">Skip the intro</a>
+  <header class="nav">
+    <a class="wordmark" href="#top">Hip Hip!</a>
+    <nav class="nav-links" aria-label="Site">
       <a href="privacy/index.html">Privacy</a>
       <a href="support/index.html">Help</a>
+      <a class="btn sticker" href="#get">Coming soon to iPhone</a>
     </nav>
-  </div>
-</footer>
+  </header>
+  <main>
+  <section class="hero" id="top" aria-label="Hip Hip!">
+    <div class="stage">
+      <div class="panel">
+        <div class="lockup" aria-hidden="true">
+          <p class="lockup-words"><span>Hip</span><span>Hip</span></p>
+          <div class="candle">
+            <div class="candle-tilt">
+              <div class="sprite"></div>
+              <img class="still" src="assets/candle/candle-still.webp" alt="" width="1024" height="2048" decoding="async">
+            </div>
+          </div>
+        </div>
+        <p class="hint"><span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Make a wish, then scroll</span></p>
+      </div>
+      <div class="shut" aria-hidden="true"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
 
-<script>
-{
-  // Blow out the candle: the flame snuffs, confetti pops, then it relights.
-  const candle = document.querySelector('.candle');
-  const note = document.getElementById('candle-note');
-  let relight;
-  candle.addEventListener('click', () => {
-    if (candle.dataset.state === 'out') return;
-    candle.dataset.state = 'out';
-    note.textContent = 'Make a wish.';
-    clearTimeout(relight);
-    relight = setTimeout(() => {
-      candle.dataset.state = '';
-      note.textContent = 'Tap the candle to blow it out';
-    }, 3200);
-  });
-}
-</script>
+      <div class="reveal">
+        <div class="reveal-text">
+          <h1>Never forget a birthday</h1>
+          <p class="lede">Due dates too, and gift ideas that suit each child’s age.</p>
+          <div class="cta-row">
+            <a class="btn" href="#get">Coming soon to iPhone</a>
+            <p class="cta-note">Free, with nothing to buy</p>
+          </div>
+        </div>
+        <div class="phone-spot">
+          <div class="confetti" aria-hidden="true">
+            <span class="bit"></span><span class="bit"></span><span class="bit"></span><span class="bit"></span>
+            <span class="bit"></span><span class="bit"></span><span class="bit round"></span><span class="bit round"></span>
+            <span class="bit round"></span><span class="bit round"></span>
+            <span class="bit wave"><svg viewBox="0 0 44 18"><path d="M3 12c5-9 9-9 13 0s9 9 13 0 9-9 12-2" fill="none" stroke="#17141F" stroke-width="7" stroke-linecap="round"></path><path d="M3 12c5-9 9-9 13 0s9 9 13 0 9-9 12-2" fill="none" stroke="#FF5A36" stroke-width="3.5" stroke-linecap="round"></path></svg></span>
+            <span class="bit wave"><svg viewBox="0 0 44 18"><path d="M3 12c5-9 9-9 13 0s9 9 13 0 9-9 12-2" fill="none" stroke="#17141F" stroke-width="7" stroke-linecap="round"></path><path d="M3 12c5-9 9-9 13 0s9 9 13 0 9-9 12-2" fill="none" stroke="#2F5BFF" stroke-width="3.5" stroke-linecap="round"></path></svg></span>
+            <span class="bit round"></span><span class="bit round"></span>
+          </div>
+          <div class="phone hero-phone">
+            <img src="assets/shots/02-birthday-moment.webp" alt="Hip Hip! on the day: Leo is 3 today, with a number candle to blow out" width="720" height="1567" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bag" id="inside" aria-labelledby="bag-title">
+    <div class="wrap">
+      <div class="in-head">
+        <h2 id="bag-title">What’s in the bag</h2>
+        <div class="ping" role="group" aria-label="An example reminder"><img src="assets/icon/app-icon.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><div><p class="ping-top"><b>Hip Hip!</b><span>9:00</span></p><p class="ping-text">Leo turns 3 in 10 days. Gift ideas are ready.</p></div></div>
+        <p>A nudge 10 days before a child’s birthday, a week before an adult’s and on the day.</p>
+      </div>
+      <ul class="bag-grid car-track" aria-label="What’s in the bag">
+        <li class="bag-item b-big b-glance car-slide" style="--r:-0.5deg">
+          <article class="card"><div class="card-in">
+            <div class="big-copy">
+              <h3>Every birthday, at a glance</h3>
+              <p>Who’s next, the days to go and the bumps on the way.</p>
+              <div class="new-dates" role="group" aria-label="The card Upcoming shows when new dates turn up in your calendars">
+                <span class="nd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="none" stroke="#17141F" stroke-width="2.2"/><path d="M3.5 10.2h17M8.2 3v4M15.8 3v4" fill="none" stroke="#17141F" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                <div>
+                  <p class="nd-title">2 new dates in your calendars</p>
+                  <p class="nd-text">Rosa’s birthday and Tom &amp; Ella’s bump</p>
+                  <p class="nd-acts"><span class="nd-look">Have a look</span><span class="nd-later">Not now</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="big-art">
+              <div class="phone card-phone big-phone"><img src="assets/shots/01-upcoming.webp" alt="Upcoming: Leo turns 3 in 5 days, then everyone this month, two bumps on the way and Rosa, who has just arrived" width="720" height="1567" loading="lazy" decoding="async"></div>
+            </div>
+          </div></article>
+          <img class="card-stk" src="assets/stickers/sticker-balloon.webp" alt="" style="--w:100px;--t:-86px;--l:-22px;--sr:-10deg" width="348" height="560" loading="lazy" decoding="async">
+        </li>
+        <li class="bag-item b-sync car-slide" style="--r:-1.2deg">
+          <article class="card"><div class="card-in">
+            <h3>Sync your calendars</h3>
+            <p>Birthdays and due dates from your calendars, Google’s too, and your contacts.</p>
+            <div class="phone card-phone"><img src="assets/shots/05-calendar-review.webp" alt="6 dates in your calendars: the review, with Ollie’s 35th, Maya’s first birthday, Mum’s birthday and Jess and Marco’s due date" width="720" height="1567" loading="lazy" decoding="async"></div>
+          </div></article>
+          <img class="card-stk" src="assets/stickers/sticker-envelope.webp" alt="" style="--w:122px;--t:-60px;--rt:20px;--sr:10deg" width="560" height="419" loading="lazy" decoding="async">
+        </li>
+        <li class="bag-item b-gifts car-slide" style="--r:1.2deg">
+          <article class="card"><div class="card-in">
+            <h3>Gifts that suit their age</h3>
+            <p>Ideas for the age they’re turning, from newborn to 16.</p>
+            <img class="gift-sheet" src="assets/shots/04-gift-sheet.webp" alt="Gift ideas for Leo, because he loves dinosaurs and diggers: a note that 3+ toys are fine now, then a lift-the-flap dinosaur book, a big toy digger, a dinosaur dig kit and more" width="960" height="1023" loading="lazy" decoding="async">
+          </div></article>
+          <img class="card-stk" src="assets/stickers/sticker-dino.webp" alt="" style="--w:132px;--b:-46px;--l:30px;--sr:-6deg" width="560" height="493" loading="lazy" decoding="async">
+        </li>
+        <li class="bag-item b-wish car-slide" style="--r:-1.6deg">
+          <article class="card"><div class="card-in">
+            <h3>A wish, ready on the day</h3>
+            <p>Warm, funny or short, ready to send.</p>
+            <div class="phone card-phone"><img src="assets/shots/07-write-a-wish.webp" alt="Write a wish for Leo, to send to Sam and Priya, with warm, funny and short versions" width="720" height="1567" loading="lazy" decoding="async"></div>
+          </div></article>
+          <img class="card-stk" src="assets/stickers/sticker-hat.webp" alt="" style="--w:100px;--t:-70px;--rt:26px;--sr:10deg" width="471" height="560" loading="lazy" decoding="async">
+        </li>
+      </ul>
+      <div class="car-dots" role="group" aria-label="Screens">
+        <button type="button" aria-label="Every birthday, at a glance" aria-current="true"></button>
+        <button type="button" aria-label="Sync your calendars"></button>
+        <button type="button" aria-label="Gifts that suit their age"></button>
+        <button type="button" aria-label="A wish, ready on the day"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="next-title">
+    <div class="wrap sec-head">
+      <h2 id="next-title">Always know who’s next</h2>
+      <p>Widgets on your Home Screen and Lock Screen count the days, and Siri knows too.</p>
+    </div>
+    <div class="garland">
+      <svg class="string" viewBox="0 -40 2240 140" aria-hidden="true"><path d="M0 -34 L40 0 Q400 92 760 0 Q1120 92 1480 0 Q1840 92 2200 0 L2240 -34"/><circle cx="40" cy="0" r="7"/><circle cx="760" cy="0" r="7"/><circle cx="1480" cy="0" r="7"/><circle cx="2200" cy="0" r="7"/></svg>
+      <ol class="flags" aria-label="Coming up">
+        <li class="flag" style="--fx:130px;--fy:18.12px;--fr:6.51deg;--c:var(--tomato);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>9 Dec</b><span>Leo turns 3</span><small>in 5 days</small></li>
+        <li class="flag" style="--fx:310px;--fy:41.12px;--fr:2.19deg;--c:var(--cobalt);--on:#fff"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>12 Dec</b><span>Ollie turns 35</span><small>in 8 days</small></li>
+        <li class="flag" style="--fx:490px;--fy:41.12px;--fr:-2.19deg;--c:var(--sunshine);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>19 Dec</b><span>Maya turns 1</span><small>in 15 days</small></li>
+        <li class="flag" style="--fx:670px;--fy:18.12px;--fr:-6.51deg;--c:var(--mint);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>21 Dec</b><span>Ada turns 5</span><small>in 17 days</small></li>
+        <li class="flag" style="--fx:850px;--fy:18.12px;--fr:6.51deg;--c:var(--bubblegum);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>30 Dec</b><span>Mum turns 64</span><small>in 26 days</small></li>
+        <li class="flag" style="--fx:1030px;--fy:41.12px;--fr:2.19deg;--c:var(--tomato);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>8 Jan</b><span>Isla turns 7</span><small>in 35 days</small></li>
+        <li class="flag bump" style="--fx:1210px;--fy:41.12px;--fr:-2.19deg;--c:var(--bubblegum);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>14 Jan</b><span>Jess &amp; Marco’s bump</span><small>34 weeks</small></li>
+        <li class="flag" style="--fx:1390px;--fy:18.12px;--fr:-6.51deg;--c:var(--sunshine);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>15 Jan</b><span>Grace turns 30</span><small>in 42 days</small></li>
+        <li class="flag" style="--fx:1570px;--fy:18.12px;--fr:6.51deg;--c:var(--mint);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>3 Feb</b><span>Arlo turns 2</span><small>in 61 days</small></li>
+        <li class="flag" style="--fx:1750px;--fy:41.12px;--fr:2.19deg;--c:var(--cobalt);--on:#fff"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>11 Feb</b><span>Sam turns 38</span><small>in 69 days</small></li>
+        <li class="flag bump" style="--fx:1930px;--fy:41.12px;--fr:-2.19deg;--c:var(--mint);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>2 Mar</b><span>Chloe &amp; Ben’s bump</span><small>27 weeks</small></li>
+        <li class="flag" style="--fx:2110px;--fy:18.12px;--fr:-6.51deg;--c:var(--bubblegum);--on:var(--ink)"><svg viewBox="0 0 164 150" aria-hidden="true"><path d="M1.5 1.5H162.5 V148.5 L82.0 124 L1.5 148.5 Z"/></svg><b>26 Mar</b><span>Priya turns 37</span><small>in 112 days</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="year" aria-labelledby="year-title">
+    <h2 class="sr" id="year-title">Your whole year, in one ring</h2>
+    <div class="ystage">
+      <div class="yleft">
+        <div class="months"><section class="month first" style="--p0:10%;--p1:30%" aria-label="December"><div class="m-head"><h3>December</h3><p>5 birthdays</p></div><ul class="rows"><li class="row" style="--c:var(--tomato);--on:var(--ink);--hit:15.214%"><span class="chip"><b>9</b><small>Dec</small></span><span class="who"><b>Leo Shah</b><small>Turns 3 · Godson</small></span><span class="away">5 days</span></li><li class="row" style="--c:var(--cobalt);--on:#fff;--hit:17.143%"><span class="chip"><b>12</b><small>Dec</small></span><span class="who"><b>Ollie Brooks</b><small>Turns 35</small></span><span class="away">8 days</span></li><li class="row" style="--c:var(--sunshine);--on:var(--ink);--hit:21.643%"><span class="chip"><b>19</b><small>Dec</small></span><span class="who"><b>Maya Brooks</b><small>First birthday!</small></span><span class="away">15 days</span></li><li class="row" style="--c:var(--mint);--on:var(--ink);--hit:22.929%"><span class="chip"><b>21</b><small>Dec</small></span><span class="who"><b>Ada Carter</b><small>Turns 5 · Niece</small></span><span class="away">17 days</span></li><li class="row" style="--c:var(--bubblegum);--on:var(--ink);--hit:28.714%"><span class="chip"><b>30</b><small>Dec</small></span><span class="who"><b>Mum</b><small>Turns 64</small></span><span class="away">26 days</span></li></ul></section><section class="month" style="--p0:30%;--p1:42%" aria-label="January"><div class="m-head"><h3>January</h3><p>2 birthdays · 1 due</p></div><ul class="rows"><li class="row" style="--c:var(--tomato);--on:var(--ink);--hit:32.71%"><span class="chip"><b>8</b><small>Jan</small></span><span class="who"><b>Isla Reid</b><small>Turns 7 · God-daughter</small></span><span class="away">35 days</span></li><li class="row" style="--c:var(--sunshine);--on:var(--ink);--hit:35.419%"><span class="chip"><b>15</b><small>Jan</small></span><span class="who"><b>Grace Lin</b><small>Turns 30</small></span><span class="away">42 days</span></li><li class="row bump" style="--c:var(--bubblegum);--on:var(--ink);--hit:35.032%"><span class="chip"><b>14</b><small>Jan</small></span><span class="who"><b>Jess &amp; Marco</b><small>Due 14 Jan · 34 wks</small></span><span class="away">41 days</span></li></ul></section><section class="month" style="--p0:42%;--p1:52%" aria-label="February"><div class="m-head"><h3>February</h3><p>2 birthdays</p></div><ul class="rows"><li class="row" style="--c:var(--mint);--on:var(--ink);--hit:42.714%"><span class="chip"><b>3</b><small>Feb</small></span><span class="who"><b>Arlo Carter</b><small>Turns 2 · Nephew</small></span><span class="away">61 days</span></li><li class="row" style="--c:var(--cobalt);--on:#fff;--hit:45.571%"><span class="chip"><b>11</b><small>Feb</small></span><span class="who"><b>Sam Shah</b><small>Turns 38</small></span><span class="away">69 days</span></li></ul></section><section class="month" style="--p0:52%;--p1:62%" aria-label="March"><div class="m-head"><h3>March</h3><p>1 birthday · 1 due</p></div><ul class="rows"><li class="row" style="--c:var(--bubblegum);--on:var(--ink);--hit:60.065%"><span class="chip"><b>26</b><small>Mar</small></span><span class="who"><b>Priya Shah</b><small>Turns 37</small></span><span class="away">112 days</span></li><li class="row bump" style="--c:var(--mint);--on:var(--ink);--hit:52.323%"><span class="chip"><b>2</b><small>Mar</small></span><span class="who"><b>Chloe &amp; Ben</b><small>Due 2 Mar · 27 wks</small></span><span class="away">88 days</span></li></ul></section><section class="month" style="--p0:62%;--p1:65%" aria-label="April"><div class="m-head"><h3>April</h3></div><p class="quiet">No birthdays in April. A quiet month.</p></section><section class="month" style="--p0:65%;--p1:68%" aria-label="May"><div class="m-head"><h3>May</h3></div><p class="quiet">No birthdays in May. A quiet month.</p></section><section class="month" style="--p0:68%;--p1:71%" aria-label="June"><div class="m-head"><h3>June</h3></div><p class="quiet">No birthdays in June. A quiet month.</p></section><section class="month" style="--p0:71%;--p1:74%" aria-label="July"><div class="m-head"><h3>July</h3></div><p class="quiet">No birthdays in July. A quiet month.</p></section><section class="month" style="--p0:74%;--p1:77%" aria-label="August"><div class="m-head"><h3>August</h3></div><p class="quiet">No birthdays in August. A quiet month.</p></section><section class="month" style="--p0:77%;--p1:80%" aria-label="September"><div class="m-head"><h3>September</h3></div><p class="quiet">No birthdays in September. A quiet month.</p></section><section class="month" style="--p0:80%;--p1:83%" aria-label="October"><div class="m-head"><h3>October</h3></div><p class="quiet">No birthdays in October. A quiet month.</p></section><section class="month last" style="--p0:83%;--p1:101%" aria-label="November"><div class="m-head"><h3>November</h3><p>1 birthday</p></div><ul class="rows"><li class="row" style="--c:var(--sunshine);--on:var(--ink);--hit:93.8%"><span class="chip"><b>28</b><small>Nov</small></span><span class="who"><b>Rosa Okafor</b><small>First birthday!</small></span><span class="away">359 days</span></li></ul></section></div>
+        <p class="year-hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Scroll to travel through the year</p>
+      </div>
+      <div class="dial-wrap hero-dial" style="--rot:-2.959deg" aria-hidden="true"><div class="dial"><div class="ticks"></div><i class="mt" style="--a:0deg"></i><span class="ml" style="--a:15.288deg">Dec</span><i class="mt" style="--a:30.575deg"></i><span class="ml" style="--a:45.863deg">Jan</span><i class="mt" style="--a:61.151deg"></i><span class="ml" style="--a:74.959deg">Feb</span><i class="mt" style="--a:88.767deg"></i><span class="ml" style="--a:104.055deg">Mar</span><i class="mt" style="--a:119.342deg"></i><span class="ml" style="--a:134.137deg">Apr</span><i class="mt" style="--a:148.932deg"></i><span class="ml" style="--a:164.219deg">May</span><i class="mt" style="--a:179.507deg"></i><span class="ml" style="--a:194.301deg">Jun</span><i class="mt" style="--a:209.096deg"></i><span class="ml" style="--a:224.384deg">Jul</span><i class="mt" style="--a:239.671deg"></i><span class="ml" style="--a:254.959deg">Aug</span><i class="mt" style="--a:270.247deg"></i><span class="ml" style="--a:285.041deg">Sep</span><i class="mt" style="--a:299.836deg"></i><span class="ml" style="--a:315.123deg">Oct</span><i class="mt" style="--a:330.411deg"></i><span class="ml" style="--a:345.205deg">Nov</span><span class="pd r1" style="--a:7.89deg;--c:var(--tomato);--hit:15.214%"><i></i></span><span class="pd r2" style="--a:10.849deg;--c:var(--cobalt);--hit:17.143%"><i></i></span><span class="pd r1" style="--a:17.753deg;--c:var(--sunshine);--hit:21.643%"><i></i></span><span class="pd r2" style="--a:19.726deg;--c:var(--mint);--hit:22.929%"><i></i></span><span class="pd r1" style="--a:28.603deg;--c:var(--bubblegum);--hit:28.714%"><i></i></span><span class="pd r1" style="--a:37.479deg;--c:var(--tomato);--hit:32.71%"><i></i></span><span class="pd r2" style="--a:44.384deg;--c:var(--sunshine);--hit:35.419%"><i></i></span><span class="pd r1 bump" style="--a:43.397deg;--c:var(--bubblegum);--hit:35.032%"><i></i></span><span class="pd r1" style="--a:63.123deg;--c:var(--mint);--hit:42.714%"><i></i></span><span class="pd r1" style="--a:71.014deg;--c:var(--cobalt);--hit:45.571%"><i></i></span><span class="pd r1" style="--a:113.425deg;--c:var(--bubblegum);--hit:60.065%"><i></i></span><span class="pd r1 bump" style="--a:89.753deg;--c:var(--mint);--hit:52.323%"><i></i></span><span class="pd r1" style="--a:357.041deg;--c:var(--sunshine);--hit:93.8%"><i></i></span></div><div class="marker"></div><div class="centre"><p class="cm"><span style="--p0:10%;--p1:30%"><span>December</span></span><span style="--p0:30%;--p1:42%"><span>January</span></span><span style="--p0:42%;--p1:52%"><span>February</span></span><span style="--p0:52%;--p1:62%"><span>March</span></span><span style="--p0:62%;--p1:65%"><span>April</span></span><span style="--p0:65%;--p1:68%"><span>May</span></span><span style="--p0:68%;--p1:71%"><span>June</span></span><span style="--p0:71%;--p1:74%"><span>July</span></span><span style="--p0:74%;--p1:77%"><span>August</span></span><span style="--p0:77%;--p1:80%"><span>September</span></span><span style="--p0:80%;--p1:83%"><span>October</span></span><span style="--p0:83%;--p1:101%"><span>November</span></span></p><p class="cn"><span style="--p0:10%;--p1:30%"><span>5 dates</span></span><span style="--p0:30%;--p1:42%"><span>3 dates</span></span><span style="--p0:42%;--p1:52%"><span>2 dates</span></span><span style="--p0:52%;--p1:62%"><span>2 dates</span></span><span style="--p0:62%;--p1:65%"><span>A quiet month</span></span><span style="--p0:65%;--p1:68%"><span>A quiet month</span></span><span style="--p0:68%;--p1:71%"><span>A quiet month</span></span><span style="--p0:71%;--p1:74%"><span>A quiet month</span></span><span style="--p0:74%;--p1:77%"><span>A quiet month</span></span><span style="--p0:77%;--p1:80%"><span>A quiet month</span></span><span style="--p0:80%;--p1:83%"><span>A quiet month</span></span><span style="--p0:83%;--p1:101%"><span>1 date</span></span></p></div></div>
+    </div>
+  </section>
+
+  <section class="wish" aria-labelledby="wish-title">
+    <div class="wrap wish-in">
+      <div class="wish-copy">
+        <h2 id="wish-title">Warm, funny or short</h2>
+        <p>Pick a tone and the wish changes with it, ready to send from any app.</p>
+        <fieldset class="tones">
+          <legend class="sr">Pick a tone</legend>
+          <input class="sr" type="radio" name="hh-tone" id="hh-warm" checked><label for="hh-warm">Warm</label>
+          <input class="sr" type="radio" name="hh-tone" id="hh-funny"><label for="hh-funny">Funny</label>
+          <input class="sr" type="radio" name="hh-tone" id="hh-short"><label for="hh-short">Short</label>
+        </fieldset>
+      </div>
+      <figure class="bubble-wrap">
+        <figcaption class="bubble-for">For Leo, to send to Sam &amp; Priya</figcaption>
+        <div class="bubble" aria-live="polite">
+          <p class="w w-warm">Happy 3rd birthday to Leo! A dinosaur-sized parcel is on its way. Hope he has the best day.</p>
+          <p class="w w-funny">Three already?! Tell Leo the dino in the post is fierce but friendly. Happy birthday, little man!</p>
+          <p class="w w-short">Happy 3rd birthday Leo! x</p>
+          <span class="written">Written on your phone</span>
+        </div>
+        <img class="w-stk w-popper" src="assets/stickers/sticker-popper.webp" alt="" width="524" height="560" loading="lazy" decoding="async">
+        <img class="w-stk w-cupcake" src="assets/stickers/sticker-cupcake.webp" alt="" width="418" height="560" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap privacy-in">
+      <div>
+        <h2 id="privacy-title">Your people stay on your phone</h2>
+        <p>And in your own iCloud, if you use it. They never reach a server of ours, so we never see who you remember. <a href="privacy/index.html">How it works</a></p>
+      </div>
+      <ul class="badges">
+        <li class="badge"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="edge" d="M100.0 7.0 L102.4 7.2 L104.8 7.6 L107.2 8.4 L109.5 9.4 L111.7 10.8 L113.9 12.5 L115.8 14.6 L117.5 17.8 L120.3 15.5 L122.9 14.4 L125.6 13.7 L128.1 13.4 L130.7 13.4 L133.2 13.6 L135.5 14.2 L137.8 15.0 L140.0 16.2 L142.0 17.6 L143.9 19.2 L145.5 21.1 L147.0 23.3 L148.3 25.7 L149.2 28.4 L149.4 32.0 L152.9 31.1 L155.8 31.1 L158.4 31.6 L160.9 32.3 L163.3 33.3 L165.4 34.6 L167.4 36.1 L169.1 37.8 L170.6 39.7 L171.9 41.8 L172.9 44.0 L173.7 46.5 L174.1 49.0 L174.3 51.7 L174.1 54.6 L172.7 58.0 L176.3 58.6 L178.9 59.8 L181.2 61.3 L183.2 63.0 L184.9 64.8 L186.4 66.8 L187.6 69.0 L188.4 71.3 L189.1 73.6 L189.4 76.1 L189.4 78.5 L189.1 81.1 L188.5 83.6 L187.5 86.1 L186.1 88.7 L183.5 91.2 L186.6 93.2 L188.5 95.4 L189.9 97.6 L191.1 100.0 L191.9 102.4 L192.4 104.8 L192.6 107.3 L192.5 109.7 L192.1 112.1 L191.4 114.5 L190.4 116.7 L189.1 118.9 L187.5 121.0 L185.6 122.9 L183.3 124.7 L179.9 126.0 L181.9 129.0 L182.7 131.7 L183.1 134.4 L183.2 137.0 L183.0 139.6 L182.4 142.0 L181.6 144.3 L180.5 146.5 L179.2 148.5 L177.6 150.4 L175.7 152.1 L173.7 153.5 L171.4 154.8 L168.9 155.8 L166.1 156.4 L162.4 156.2 L163.0 159.8 L162.6 162.6 L161.9 165.3 L160.9 167.7 L159.7 169.9 L158.2 171.9 L156.5 173.7 L154.7 175.2 L152.6 176.5 L150.4 177.6 L148.0 178.4 L145.5 178.9 L142.9 179.1 L140.2 178.9 L137.4 178.4 L134.2 176.7 L133.2 180.3 L131.7 182.7 L130.0 184.8 L128.1 186.6 L126.1 188.1 L123.9 189.4 L121.7 190.3 L119.3 191.0 L116.9 191.3 L114.5 191.4 L112.0 191.1 L109.5 190.6 L107.1 189.7 L104.6 188.5 L102.3 186.8 L100.0 184.0 L97.7 186.8 L95.4 188.5 L92.9 189.7 L90.5 190.6 L88.0 191.1 L85.5 191.4 L83.1 191.3 L80.7 191.0 L78.3 190.3 L76.1 189.4 L73.9 188.1 L71.9 186.6 L70.0 184.8 L68.3 182.7 L66.8 180.3 L65.8 176.7 L62.6 178.4 L59.8 178.9 L57.1 179.1 L54.5 178.9 L52.0 178.4 L49.6 177.6 L47.4 176.5 L45.3 175.2 L43.5 173.7 L41.8 171.9 L40.3 169.9 L39.1 167.7 L38.1 165.3 L37.4 162.6 L37.0 159.8 L37.6 156.2 L33.9 156.4 L31.1 155.8 L28.6 154.8 L26.3 153.5 L24.3 152.1 L22.4 150.4 L20.8 148.5 L19.5 146.5 L18.4 144.3 L17.6 142.0 L17.0 139.6 L16.8 137.0 L16.9 134.4 L17.3 131.7 L18.1 129.0 L20.1 126.0 L16.7 124.7 L14.4 122.9 L12.5 121.0 L10.9 118.9 L9.6 116.7 L8.6 114.5 L7.9 112.1 L7.5 109.7 L7.4 107.3 L7.6 104.8 L8.1 102.4 L8.9 100.0 L10.1 97.6 L11.5 95.4 L13.4 93.2 L16.5 91.2 L13.9 88.7 L12.5 86.1 L11.5 83.6 L10.9 81.1 L10.6 78.5 L10.6 76.1 L10.9 73.6 L11.6 71.3 L12.4 69.0 L13.6 66.8 L15.1 64.8 L16.8 63.0 L18.8 61.3 L21.1 59.8 L23.7 58.6 L27.3 58.0 L25.9 54.6 L25.7 51.7 L25.9 49.0 L26.3 46.5 L27.1 44.0 L28.1 41.8 L29.4 39.7 L30.9 37.8 L32.6 36.1 L34.6 34.6 L36.7 33.3 L39.1 32.3 L41.6 31.6 L44.2 31.1 L47.1 31.1 L50.6 32.0 L50.8 28.4 L51.7 25.7 L53.0 23.3 L54.5 21.1 L56.1 19.2 L58.0 17.6 L60.0 16.2 L62.2 15.0 L64.5 14.2 L66.8 13.6 L69.3 13.4 L71.9 13.4 L74.4 13.7 L77.1 14.4 L79.7 15.5 L82.5 17.8 L84.2 14.6 L86.1 12.5 L88.3 10.8 L90.5 9.4 L92.8 8.4 L95.2 7.6 L97.6 7.2 Z"/><path class="face" d="M100.0 7.0 L102.4 7.2 L104.8 7.6 L107.2 8.4 L109.5 9.4 L111.7 10.8 L113.9 12.5 L115.8 14.6 L117.5 17.8 L120.3 15.5 L122.9 14.4 L125.6 13.7 L128.1 13.4 L130.7 13.4 L133.2 13.6 L135.5 14.2 L137.8 15.0 L140.0 16.2 L142.0 17.6 L143.9 19.2 L145.5 21.1 L147.0 23.3 L148.3 25.7 L149.2 28.4 L149.4 32.0 L152.9 31.1 L155.8 31.1 L158.4 31.6 L160.9 32.3 L163.3 33.3 L165.4 34.6 L167.4 36.1 L169.1 37.8 L170.6 39.7 L171.9 41.8 L172.9 44.0 L173.7 46.5 L174.1 49.0 L174.3 51.7 L174.1 54.6 L172.7 58.0 L176.3 58.6 L178.9 59.8 L181.2 61.3 L183.2 63.0 L184.9 64.8 L186.4 66.8 L187.6 69.0 L188.4 71.3 L189.1 73.6 L189.4 76.1 L189.4 78.5 L189.1 81.1 L188.5 83.6 L187.5 86.1 L186.1 88.7 L183.5 91.2 L186.6 93.2 L188.5 95.4 L189.9 97.6 L191.1 100.0 L191.9 102.4 L192.4 104.8 L192.6 107.3 L192.5 109.7 L192.1 112.1 L191.4 114.5 L190.4 116.7 L189.1 118.9 L187.5 121.0 L185.6 122.9 L183.3 124.7 L179.9 126.0 L181.9 129.0 L182.7 131.7 L183.1 134.4 L183.2 137.0 L183.0 139.6 L182.4 142.0 L181.6 144.3 L180.5 146.5 L179.2 148.5 L177.6 150.4 L175.7 152.1 L173.7 153.5 L171.4 154.8 L168.9 155.8 L166.1 156.4 L162.4 156.2 L163.0 159.8 L162.6 162.6 L161.9 165.3 L160.9 167.7 L159.7 169.9 L158.2 171.9 L156.5 173.7 L154.7 175.2 L152.6 176.5 L150.4 177.6 L148.0 178.4 L145.5 178.9 L142.9 179.1 L140.2 178.9 L137.4 178.4 L134.2 176.7 L133.2 180.3 L131.7 182.7 L130.0 184.8 L128.1 186.6 L126.1 188.1 L123.9 189.4 L121.7 190.3 L119.3 191.0 L116.9 191.3 L114.5 191.4 L112.0 191.1 L109.5 190.6 L107.1 189.7 L104.6 188.5 L102.3 186.8 L100.0 184.0 L97.7 186.8 L95.4 188.5 L92.9 189.7 L90.5 190.6 L88.0 191.1 L85.5 191.4 L83.1 191.3 L80.7 191.0 L78.3 190.3 L76.1 189.4 L73.9 188.1 L71.9 186.6 L70.0 184.8 L68.3 182.7 L66.8 180.3 L65.8 176.7 L62.6 178.4 L59.8 178.9 L57.1 179.1 L54.5 178.9 L52.0 178.4 L49.6 177.6 L47.4 176.5 L45.3 175.2 L43.5 173.7 L41.8 171.9 L40.3 169.9 L39.1 167.7 L38.1 165.3 L37.4 162.6 L37.0 159.8 L37.6 156.2 L33.9 156.4 L31.1 155.8 L28.6 154.8 L26.3 153.5 L24.3 152.1 L22.4 150.4 L20.8 148.5 L19.5 146.5 L18.4 144.3 L17.6 142.0 L17.0 139.6 L16.8 137.0 L16.9 134.4 L17.3 131.7 L18.1 129.0 L20.1 126.0 L16.7 124.7 L14.4 122.9 L12.5 121.0 L10.9 118.9 L9.6 116.7 L8.6 114.5 L7.9 112.1 L7.5 109.7 L7.4 107.3 L7.6 104.8 L8.1 102.4 L8.9 100.0 L10.1 97.6 L11.5 95.4 L13.4 93.2 L16.5 91.2 L13.9 88.7 L12.5 86.1 L11.5 83.6 L10.9 81.1 L10.6 78.5 L10.6 76.1 L10.9 73.6 L11.6 71.3 L12.4 69.0 L13.6 66.8 L15.1 64.8 L16.8 63.0 L18.8 61.3 L21.1 59.8 L23.7 58.6 L27.3 58.0 L25.9 54.6 L25.7 51.7 L25.9 49.0 L26.3 46.5 L27.1 44.0 L28.1 41.8 L29.4 39.7 L30.9 37.8 L32.6 36.1 L34.6 34.6 L36.7 33.3 L39.1 32.3 L41.6 31.6 L44.2 31.1 L47.1 31.1 L50.6 32.0 L50.8 28.4 L51.7 25.7 L53.0 23.3 L54.5 21.1 L56.1 19.2 L58.0 17.6 L60.0 16.2 L62.2 15.0 L64.5 14.2 L66.8 13.6 L69.3 13.4 L71.9 13.4 L74.4 13.7 L77.1 14.4 L79.7 15.5 L82.5 17.8 L84.2 14.6 L86.1 12.5 L88.3 10.8 L90.5 9.4 L92.8 8.4 L95.2 7.6 L97.6 7.2 Z"/></svg><b>0</b><span>birthdays we can see</span></li>
+        <li class="badge"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="edge" d="M100.0 7.0 L102.4 7.2 L104.8 7.6 L107.2 8.4 L109.5 9.4 L111.7 10.8 L113.9 12.5 L115.8 14.6 L117.5 17.8 L120.3 15.5 L122.9 14.4 L125.6 13.7 L128.1 13.4 L130.7 13.4 L133.2 13.6 L135.5 14.2 L137.8 15.0 L140.0 16.2 L142.0 17.6 L143.9 19.2 L145.5 21.1 L147.0 23.3 L148.3 25.7 L149.2 28.4 L149.4 32.0 L152.9 31.1 L155.8 31.1 L158.4 31.6 L160.9 32.3 L163.3 33.3 L165.4 34.6 L167.4 36.1 L169.1 37.8 L170.6 39.7 L171.9 41.8 L172.9 44.0 L173.7 46.5 L174.1 49.0 L174.3 51.7 L174.1 54.6 L172.7 58.0 L176.3 58.6 L178.9 59.8 L181.2 61.3 L183.2 63.0 L184.9 64.8 L186.4 66.8 L187.6 69.0 L188.4 71.3 L189.1 73.6 L189.4 76.1 L189.4 78.5 L189.1 81.1 L188.5 83.6 L187.5 86.1 L186.1 88.7 L183.5 91.2 L186.6 93.2 L188.5 95.4 L189.9 97.6 L191.1 100.0 L191.9 102.4 L192.4 104.8 L192.6 107.3 L192.5 109.7 L192.1 112.1 L191.4 114.5 L190.4 116.7 L189.1 118.9 L187.5 121.0 L185.6 122.9 L183.3 124.7 L179.9 126.0 L181.9 129.0 L182.7 131.7 L183.1 134.4 L183.2 137.0 L183.0 139.6 L182.4 142.0 L181.6 144.3 L180.5 146.5 L179.2 148.5 L177.6 150.4 L175.7 152.1 L173.7 153.5 L171.4 154.8 L168.9 155.8 L166.1 156.4 L162.4 156.2 L163.0 159.8 L162.6 162.6 L161.9 165.3 L160.9 167.7 L159.7 169.9 L158.2 171.9 L156.5 173.7 L154.7 175.2 L152.6 176.5 L150.4 177.6 L148.0 178.4 L145.5 178.9 L142.9 179.1 L140.2 178.9 L137.4 178.4 L134.2 176.7 L133.2 180.3 L131.7 182.7 L130.0 184.8 L128.1 186.6 L126.1 188.1 L123.9 189.4 L121.7 190.3 L119.3 191.0 L116.9 191.3 L114.5 191.4 L112.0 191.1 L109.5 190.6 L107.1 189.7 L104.6 188.5 L102.3 186.8 L100.0 184.0 L97.7 186.8 L95.4 188.5 L92.9 189.7 L90.5 190.6 L88.0 191.1 L85.5 191.4 L83.1 191.3 L80.7 191.0 L78.3 190.3 L76.1 189.4 L73.9 188.1 L71.9 186.6 L70.0 184.8 L68.3 182.7 L66.8 180.3 L65.8 176.7 L62.6 178.4 L59.8 178.9 L57.1 179.1 L54.5 178.9 L52.0 178.4 L49.6 177.6 L47.4 176.5 L45.3 175.2 L43.5 173.7 L41.8 171.9 L40.3 169.9 L39.1 167.7 L38.1 165.3 L37.4 162.6 L37.0 159.8 L37.6 156.2 L33.9 156.4 L31.1 155.8 L28.6 154.8 L26.3 153.5 L24.3 152.1 L22.4 150.4 L20.8 148.5 L19.5 146.5 L18.4 144.3 L17.6 142.0 L17.0 139.6 L16.8 137.0 L16.9 134.4 L17.3 131.7 L18.1 129.0 L20.1 126.0 L16.7 124.7 L14.4 122.9 L12.5 121.0 L10.9 118.9 L9.6 116.7 L8.6 114.5 L7.9 112.1 L7.5 109.7 L7.4 107.3 L7.6 104.8 L8.1 102.4 L8.9 100.0 L10.1 97.6 L11.5 95.4 L13.4 93.2 L16.5 91.2 L13.9 88.7 L12.5 86.1 L11.5 83.6 L10.9 81.1 L10.6 78.5 L10.6 76.1 L10.9 73.6 L11.6 71.3 L12.4 69.0 L13.6 66.8 L15.1 64.8 L16.8 63.0 L18.8 61.3 L21.1 59.8 L23.7 58.6 L27.3 58.0 L25.9 54.6 L25.7 51.7 L25.9 49.0 L26.3 46.5 L27.1 44.0 L28.1 41.8 L29.4 39.7 L30.9 37.8 L32.6 36.1 L34.6 34.6 L36.7 33.3 L39.1 32.3 L41.6 31.6 L44.2 31.1 L47.1 31.1 L50.6 32.0 L50.8 28.4 L51.7 25.7 L53.0 23.3 L54.5 21.1 L56.1 19.2 L58.0 17.6 L60.0 16.2 L62.2 15.0 L64.5 14.2 L66.8 13.6 L69.3 13.4 L71.9 13.4 L74.4 13.7 L77.1 14.4 L79.7 15.5 L82.5 17.8 L84.2 14.6 L86.1 12.5 L88.3 10.8 L90.5 9.4 L92.8 8.4 L95.2 7.6 L97.6 7.2 Z"/><path class="face" d="M100.0 7.0 L102.4 7.2 L104.8 7.6 L107.2 8.4 L109.5 9.4 L111.7 10.8 L113.9 12.5 L115.8 14.6 L117.5 17.8 L120.3 15.5 L122.9 14.4 L125.6 13.7 L128.1 13.4 L130.7 13.4 L133.2 13.6 L135.5 14.2 L137.8 15.0 L140.0 16.2 L142.0 17.6 L143.9 19.2 L145.5 21.1 L147.0 23.3 L148.3 25.7 L149.2 28.4 L149.4 32.0 L152.9 31.1 L155.8 31.1 L158.4 31.6 L160.9 32.3 L163.3 33.3 L165.4 34.6 L167.4 36.1 L169.1 37.8 L170.6 39.7 L171.9 41.8 L172.9 44.0 L173.7 46.5 L174.1 49.0 L174.3 51.7 L174.1 54.6 L172.7 58.0 L176.3 58.6 L178.9 59.8 L181.2 61.3 L183.2 63.0 L184.9 64.8 L186.4 66.8 L187.6 69.0 L188.4 71.3 L189.1 73.6 L189.4 76.1 L189.4 78.5 L189.1 81.1 L188.5 83.6 L187.5 86.1 L186.1 88.7 L183.5 91.2 L186.6 93.2 L188.5 95.4 L189.9 97.6 L191.1 100.0 L191.9 102.4 L192.4 104.8 L192.6 107.3 L192.5 109.7 L192.1 112.1 L191.4 114.5 L190.4 116.7 L189.1 118.9 L187.5 121.0 L185.6 122.9 L183.3 124.7 L179.9 126.0 L181.9 129.0 L182.7 131.7 L183.1 134.4 L183.2 137.0 L183.0 139.6 L182.4 142.0 L181.6 144.3 L180.5 146.5 L179.2 148.5 L177.6 150.4 L175.7 152.1 L173.7 153.5 L171.4 154.8 L168.9 155.8 L166.1 156.4 L162.4 156.2 L163.0 159.8 L162.6 162.6 L161.9 165.3 L160.9 167.7 L159.7 169.9 L158.2 171.9 L156.5 173.7 L154.7 175.2 L152.6 176.5 L150.4 177.6 L148.0 178.4 L145.5 178.9 L142.9 179.1 L140.2 178.9 L137.4 178.4 L134.2 176.7 L133.2 180.3 L131.7 182.7 L130.0 184.8 L128.1 186.6 L126.1 188.1 L123.9 189.4 L121.7 190.3 L119.3 191.0 L116.9 191.3 L114.5 191.4 L112.0 191.1 L109.5 190.6 L107.1 189.7 L104.6 188.5 L102.3 186.8 L100.0 184.0 L97.7 186.8 L95.4 188.5 L92.9 189.7 L90.5 190.6 L88.0 191.1 L85.5 191.4 L83.1 191.3 L80.7 191.0 L78.3 190.3 L76.1 189.4 L73.9 188.1 L71.9 186.6 L70.0 184.8 L68.3 182.7 L66.8 180.3 L65.8 176.7 L62.6 178.4 L59.8 178.9 L57.1 179.1 L54.5 178.9 L52.0 178.4 L49.6 177.6 L47.4 176.5 L45.3 175.2 L43.5 173.7 L41.8 171.9 L40.3 169.9 L39.1 167.7 L38.1 165.3 L37.4 162.6 L37.0 159.8 L37.6 156.2 L33.9 156.4 L31.1 155.8 L28.6 154.8 L26.3 153.5 L24.3 152.1 L22.4 150.4 L20.8 148.5 L19.5 146.5 L18.4 144.3 L17.6 142.0 L17.0 139.6 L16.8 137.0 L16.9 134.4 L17.3 131.7 L18.1 129.0 L20.1 126.0 L16.7 124.7 L14.4 122.9 L12.5 121.0 L10.9 118.9 L9.6 116.7 L8.6 114.5 L7.9 112.1 L7.5 109.7 L7.4 107.3 L7.6 104.8 L8.1 102.4 L8.9 100.0 L10.1 97.6 L11.5 95.4 L13.4 93.2 L16.5 91.2 L13.9 88.7 L12.5 86.1 L11.5 83.6 L10.9 81.1 L10.6 78.5 L10.6 76.1 L10.9 73.6 L11.6 71.3 L12.4 69.0 L13.6 66.8 L15.1 64.8 L16.8 63.0 L18.8 61.3 L21.1 59.8 L23.7 58.6 L27.3 58.0 L25.9 54.6 L25.7 51.7 L25.9 49.0 L26.3 46.5 L27.1 44.0 L28.1 41.8 L29.4 39.7 L30.9 37.8 L32.6 36.1 L34.6 34.6 L36.7 33.3 L39.1 32.3 L41.6 31.6 L44.2 31.1 L47.1 31.1 L50.6 32.0 L50.8 28.4 L51.7 25.7 L53.0 23.3 L54.5 21.1 L56.1 19.2 L58.0 17.6 L60.0 16.2 L62.2 15.0 L64.5 14.2 L66.8 13.6 L69.3 13.4 L71.9 13.4 L74.4 13.7 L77.1 14.4 L79.7 15.5 L82.5 17.8 L84.2 14.6 L86.1 12.5 L88.3 10.8 L90.5 9.4 L92.8 8.4 L95.2 7.6 L97.6 7.2 Z"/></svg><b>0</b><span>ads</span></li>
+        <li class="badge"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="edge" d="M100.0 7.0 L102.4 7.2 L104.8 7.6 L107.2 8.4 L109.5 9.4 L111.7 10.8 L113.9 12.5 L115.8 14.6 L117.5 17.8 L120.3 15.5 L122.9 14.4 L125.6 13.7 L128.1 13.4 L130.7 13.4 L133.2 13.6 L135.5 14.2 L137.8 15.0 L140.0 16.2 L142.0 17.6 L143.9 19.2 L145.5 21.1 L147.0 23.3 L148.3 25.7 L149.2 28.4 L149.4 32.0 L152.9 31.1 L155.8 31.1 L158.4 31.6 L160.9 32.3 L163.3 33.3 L165.4 34.6 L167.4 36.1 L169.1 37.8 L170.6 39.7 L171.9 41.8 L172.9 44.0 L173.7 46.5 L174.1 49.0 L174.3 51.7 L174.1 54.6 L172.7 58.0 L176.3 58.6 L178.9 59.8 L181.2 61.3 L183.2 63.0 L184.9 64.8 L186.4 66.8 L187.6 69.0 L188.4 71.3 L189.1 73.6 L189.4 76.1 L189.4 78.5 L189.1 81.1 L188.5 83.6 L187.5 86.1 L186.1 88.7 L183.5 91.2 L186.6 93.2 L188.5 95.4 L189.9 97.6 L191.1 100.0 L191.9 102.4 L192.4 104.8 L192.6 107.3 L192.5 109.7 L192.1 112.1 L191.4 114.5 L190.4 116.7 L189.1 118.9 L187.5 121.0 L185.6 122.9 L183.3 124.7 L179.9 126.0 L181.9 129.0 L182.7 131.7 L183.1 134.4 L183.2 137.0 L183.0 139.6 L182.4 142.0 L181.6 144.3 L180.5 146.5 L179.2 148.5 L177.6 150.4 L175.7 152.1 L173.7 153.5 L171.4 154.8 L168.9 155.8 L166.1 156.4 L162.4 156.2 L163.0 159.8 L162.6 162.6 L161.9 165.3 L160.9 167.7 L159.7 169.9 L158.2 171.9 L156.5 173.7 L154.7 175.2 L152.6 176.5 L150.4 177.6 L148.0 178.4 L145.5 178.9 L142.9 179.1 L140.2 178.9 L137.4 178.4 L134.2 176.7 L133.2 180.3 L131.7 182.7 L130.0 184.8 L128.1 186.6 L126.1 188.1 L123.9 189.4 L121.7 190.3 L119.3 191.0 L116.9 191.3 L114.5 191.4 L112.0 191.1 L109.5 190.6 L107.1 189.7 L104.6 188.5 L102.3 186.8 L100.0 184.0 L97.7 186.8 L95.4 188.5 L92.9 189.7 L90.5 190.6 L88.0 191.1 L85.5 191.4 L83.1 191.3 L80.7 191.0 L78.3 190.3 L76.1 189.4 L73.9 188.1 L71.9 186.6 L70.0 184.8 L68.3 182.7 L66.8 180.3 L65.8 176.7 L62.6 178.4 L59.8 178.9 L57.1 179.1 L54.5 178.9 L52.0 178.4 L49.6 177.6 L47.4 176.5 L45.3 175.2 L43.5 173.7 L41.8 171.9 L40.3 169.9 L39.1 167.7 L38.1 165.3 L37.4 162.6 L37.0 159.8 L37.6 156.2 L33.9 156.4 L31.1 155.8 L28.6 154.8 L26.3 153.5 L24.3 152.1 L22.4 150.4 L20.8 148.5 L19.5 146.5 L18.4 144.3 L17.6 142.0 L17.0 139.6 L16.8 137.0 L16.9 134.4 L17.3 131.7 L18.1 129.0 L20.1 126.0 L16.7 124.7 L14.4 122.9 L12.5 121.0 L10.9 118.9 L9.6 116.7 L8.6 114.5 L7.9 112.1 L7.5 109.7 L7.4 107.3 L7.6 104.8 L8.1 102.4 L8.9 100.0 L10.1 97.6 L11.5 95.4 L13.4 93.2 L16.5 91.2 L13.9 88.7 L12.5 86.1 L11.5 83.6 L10.9 81.1 L10.6 78.5 L10.6 76.1 L10.9 73.6 L11.6 71.3 L12.4 69.0 L13.6 66.8 L15.1 64.8 L16.8 63.0 L18.8 61.3 L21.1 59.8 L23.7 58.6 L27.3 58.0 L25.9 54.6 L25.7 51.7 L25.9 49.0 L26.3 46.5 L27.1 44.0 L28.1 41.8 L29.4 39.7 L30.9 37.8 L32.6 36.1 L34.6 34.6 L36.7 33.3 L39.1 32.3 L41.6 31.6 L44.2 31.1 L47.1 31.1 L50.6 32.0 L50.8 28.4 L51.7 25.7 L53.0 23.3 L54.5 21.1 L56.1 19.2 L58.0 17.6 L60.0 16.2 L62.2 15.0 L64.5 14.2 L66.8 13.6 L69.3 13.4 L71.9 13.4 L74.4 13.7 L77.1 14.4 L79.7 15.5 L82.5 17.8 L84.2 14.6 L86.1 12.5 L88.3 10.8 L90.5 9.4 L92.8 8.4 L95.2 7.6 L97.6 7.2 Z"/><path class="face" d="M100.0 7.0 L102.4 7.2 L104.8 7.6 L107.2 8.4 L109.5 9.4 L111.7 10.8 L113.9 12.5 L115.8 14.6 L117.5 17.8 L120.3 15.5 L122.9 14.4 L125.6 13.7 L128.1 13.4 L130.7 13.4 L133.2 13.6 L135.5 14.2 L137.8 15.0 L140.0 16.2 L142.0 17.6 L143.9 19.2 L145.5 21.1 L147.0 23.3 L148.3 25.7 L149.2 28.4 L149.4 32.0 L152.9 31.1 L155.8 31.1 L158.4 31.6 L160.9 32.3 L163.3 33.3 L165.4 34.6 L167.4 36.1 L169.1 37.8 L170.6 39.7 L171.9 41.8 L172.9 44.0 L173.7 46.5 L174.1 49.0 L174.3 51.7 L174.1 54.6 L172.7 58.0 L176.3 58.6 L178.9 59.8 L181.2 61.3 L183.2 63.0 L184.9 64.8 L186.4 66.8 L187.6 69.0 L188.4 71.3 L189.1 73.6 L189.4 76.1 L189.4 78.5 L189.1 81.1 L188.5 83.6 L187.5 86.1 L186.1 88.7 L183.5 91.2 L186.6 93.2 L188.5 95.4 L189.9 97.6 L191.1 100.0 L191.9 102.4 L192.4 104.8 L192.6 107.3 L192.5 109.7 L192.1 112.1 L191.4 114.5 L190.4 116.7 L189.1 118.9 L187.5 121.0 L185.6 122.9 L183.3 124.7 L179.9 126.0 L181.9 129.0 L182.7 131.7 L183.1 134.4 L183.2 137.0 L183.0 139.6 L182.4 142.0 L181.6 144.3 L180.5 146.5 L179.2 148.5 L177.6 150.4 L175.7 152.1 L173.7 153.5 L171.4 154.8 L168.9 155.8 L166.1 156.4 L162.4 156.2 L163.0 159.8 L162.6 162.6 L161.9 165.3 L160.9 167.7 L159.7 169.9 L158.2 171.9 L156.5 173.7 L154.7 175.2 L152.6 176.5 L150.4 177.6 L148.0 178.4 L145.5 178.9 L142.9 179.1 L140.2 178.9 L137.4 178.4 L134.2 176.7 L133.2 180.3 L131.7 182.7 L130.0 184.8 L128.1 186.6 L126.1 188.1 L123.9 189.4 L121.7 190.3 L119.3 191.0 L116.9 191.3 L114.5 191.4 L112.0 191.1 L109.5 190.6 L107.1 189.7 L104.6 188.5 L102.3 186.8 L100.0 184.0 L97.7 186.8 L95.4 188.5 L92.9 189.7 L90.5 190.6 L88.0 191.1 L85.5 191.4 L83.1 191.3 L80.7 191.0 L78.3 190.3 L76.1 189.4 L73.9 188.1 L71.9 186.6 L70.0 184.8 L68.3 182.7 L66.8 180.3 L65.8 176.7 L62.6 178.4 L59.8 178.9 L57.1 179.1 L54.5 178.9 L52.0 178.4 L49.6 177.6 L47.4 176.5 L45.3 175.2 L43.5 173.7 L41.8 171.9 L40.3 169.9 L39.1 167.7 L38.1 165.3 L37.4 162.6 L37.0 159.8 L37.6 156.2 L33.9 156.4 L31.1 155.8 L28.6 154.8 L26.3 153.5 L24.3 152.1 L22.4 150.4 L20.8 148.5 L19.5 146.5 L18.4 144.3 L17.6 142.0 L17.0 139.6 L16.8 137.0 L16.9 134.4 L17.3 131.7 L18.1 129.0 L20.1 126.0 L16.7 124.7 L14.4 122.9 L12.5 121.0 L10.9 118.9 L9.6 116.7 L8.6 114.5 L7.9 112.1 L7.5 109.7 L7.4 107.3 L7.6 104.8 L8.1 102.4 L8.9 100.0 L10.1 97.6 L11.5 95.4 L13.4 93.2 L16.5 91.2 L13.9 88.7 L12.5 86.1 L11.5 83.6 L10.9 81.1 L10.6 78.5 L10.6 76.1 L10.9 73.6 L11.6 71.3 L12.4 69.0 L13.6 66.8 L15.1 64.8 L16.8 63.0 L18.8 61.3 L21.1 59.8 L23.7 58.6 L27.3 58.0 L25.9 54.6 L25.7 51.7 L25.9 49.0 L26.3 46.5 L27.1 44.0 L28.1 41.8 L29.4 39.7 L30.9 37.8 L32.6 36.1 L34.6 34.6 L36.7 33.3 L39.1 32.3 L41.6 31.6 L44.2 31.1 L47.1 31.1 L50.6 32.0 L50.8 28.4 L51.7 25.7 L53.0 23.3 L54.5 21.1 L56.1 19.2 L58.0 17.6 L60.0 16.2 L62.2 15.0 L64.5 14.2 L66.8 13.6 L69.3 13.4 L71.9 13.4 L74.4 13.7 L77.1 14.4 L79.7 15.5 L82.5 17.8 L84.2 14.6 L86.1 12.5 L88.3 10.8 L90.5 9.4 L92.8 8.4 L95.2 7.6 L97.6 7.2 Z"/></svg><b>0</b><span>trackers</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="closing" id="get" aria-labelledby="get-title">
+    <div class="wrap closing-in">
+      <img class="small-candle" src="assets/candle/candle-still.webp" alt="" width="1024" height="2048" loading="lazy" decoding="async">
+      <div>
+        <h2 id="get-title">Hip Hip! is coming to iPhone</h2>
+        <p>Free, with nothing to buy. It needs iOS 26 or later.</p>
+        <div class="cta-row">
+          <button class="btn sticker cheer" type="button">
+            <svg class="flame" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1c4 4.6 6 8 6 10.6A6 6 0 0 1 1 11.6C1 9 3 5.6 7 1z" fill="#FF5A36" stroke="#17141F" stroke-width="1.8" stroke-linejoin="round"></path><path d="M7 8c1.8 2 2.6 3.4 2.6 4.4a2.6 2.6 0 0 1-5.2 0C4.4 11.4 5.2 10 7 8z" fill="#FFC93C"></path></svg>
+            Coming soon to the App Store
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="burst" aria-hidden="true">
+      <span class="bit"></span><span class="bit"></span><span class="bit"></span><span class="bit"></span><span class="bit"></span><span class="bit"></span>
+      <span class="bit round"></span><span class="bit round"></span><span class="bit round"></span><span class="bit round"></span><span class="bit"></span><span class="bit"></span>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="wordmark" href="#top">Hip Hip!</a>
+      <p>Made in the UK. No ads, no tracking.</p>
+      <nav class="foot-links" aria-label="Footer"><a href="privacy/index.html">Privacy</a><a href="support/index.html">Help</a></nav>
+    </div>
+  </footer>
+</div>
 </body>
 </html>
