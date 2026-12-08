@@ -1,0 +1,193 @@
+/* Hip Hip! website: the guides (when to post a birthday card, godchildren's birthdays,
+   birthdays without Facebook) and the page-not-found page. Loaded after site.css, which
+   holds the tokens, the nav, the footer, buttons and the sticker cards.
+   Made on 8 December 2026 from the SEO plan (docs/seo/plan.md). Light mode only. */
+
+.guide .hero { max-width: 56rem; }
+.guide h1 { font-size: clamp(40px, 5.4vw, 70px); line-height: 1.02; }
+.guide .lede { max-width: 46ch; }
+
+/* The words: one column at a reading measure, sections split by a hairline, as in the policy */
+.prose { max-width: var(--measure); margin-top: 72px; }
+.prose section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.prose section:first-child { padding-top: 0; border-top: 0; }
+.prose h2 { margin: 0 0 18px; color: var(--ink); font: 400 clamp(26px, 3vw, 32px)/1.15 var(--display); text-wrap: balance; }
+.prose h3 { margin: 28px 0 8px; color: var(--ink); font: 700 19px/1.35 var(--text); }
+.prose p { margin: 0 0 16px; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; }
+.prose li { margin: 8px 0; padding-left: 4px; }
+.prose li::marker { color: var(--ink); font-weight: 700; }
+.prose > section > :last-child, .prose section > :last-child { margin-bottom: 0; }
+.prose .small { color: var(--muted); font-size: 16px; }
+
+/* The short answer: privacy's mint card, without its badge */
+.summary.solo { display: block; max-width: 56rem; }
+.summary.solo h2 { margin-bottom: 16px; }
+.summary.solo ul { max-width: 60ch; gap: 12px; }
+
+/* The calculator: the page's one bold block, the cobalt card from the home page's bag */
+.calc {
+  position: relative; margin: 52px 10px 0; padding: clamp(24px, 4vw, 44px);
+  border: 3px solid var(--ink); border-radius: 32px; background: var(--cobalt); color: var(--ground);
+  box-shadow: 0 0 0 10px var(--ground), 0 16px 30px 10px rgba(23, 20, 31, 0.14);
+}
+.calc h2 { margin: 0 0 22px; color: var(--ground); font: 400 clamp(28px, 3.4vw, 40px)/1.1 var(--display); }
+.calc-field { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.calc-field label { color: var(--ground); font: 700 18px/1.3 var(--text); }
+.calc-field input {
+  min-height: 56px; padding: 0 18px; border: 2.5px solid var(--ink); border-radius: 18px;
+  background: var(--ground); color: var(--ink); font: 700 19px/1 var(--text);
+  box-shadow: 0 4px 0 var(--ink); -webkit-appearance: none; appearance: none;
+}
+.calc-field input::-webkit-date-and-time-value { text-align: left; }
+.calc-field input:focus-visible { outline: 3px solid var(--sunshine); outline-offset: 3px; }
+.calc .fine { margin: 26px 0 0; max-width: 60ch; color: var(--ground); font: 600 15px/1.5 var(--text); }
+.calc .fine a { color: var(--ground); }
+.calc-said { margin: 22px 0 0; max-width: 60ch; color: var(--ground); font: 700 18px/1.45 var(--text); }
+.calc-said:empty { display: none; }
+.calc noscript p { margin: 18px 0 0; font-weight: 700; }
+
+/* The answers, drawn as stamps: perforated white edges round a coloured face */
+.stamps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 30px 0 0; padding: 0; list-style: none; }
+.stamp-wrap { display: grid; filter: drop-shadow(0 10px 14px rgba(23, 20, 31, 0.28)); }
+.stamp-wrap:nth-child(1) { rotate: -1.5deg; }
+.stamp-wrap:nth-child(2) { rotate: 1.2deg; }
+.stamp {
+  --r: 7px;
+  display: grid;
+  padding: calc(var(--r) * 2.2);
+  background: var(--ground);
+  -webkit-mask:
+    radial-gradient(var(--r), #0000 97%, #000) round calc(var(--r) * -1.5) calc(var(--r) * -1.5) / calc(var(--r) * 3) calc(var(--r) * 3),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - var(--r) * 3) calc(100% - var(--r) * 3);
+  mask:
+    radial-gradient(var(--r), #0000 97%, #000) round calc(var(--r) * -1.5) calc(var(--r) * -1.5) / calc(var(--r) * 3) calc(var(--r) * 3),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - var(--r) * 3) calc(100% - var(--r) * 3);
+}
+.stamp-face {
+  display: grid; grid-template-rows: auto auto 1fr auto; min-height: 236px; padding: 18px 20px 20px;
+  border-radius: 4px; background: var(--sunshine); color: var(--ink);
+  transition: background-color var(--tap) var(--ease);
+}
+.stamp-wrap.first .stamp-face { background: var(--bubblegum); }
+.stamp-value { margin: 0; font: 400 46px/1 var(--display); }
+.stamp-name { margin: 6px 0 0; font: 700 16px/1.3 var(--text); }
+.stamp-by { margin: 18px 0 0; align-self: end; font: 700 15px/1.3 var(--text); }
+.stamp-date { margin: 4px 0 0; font: 400 clamp(25px, 2.6vw, 31px)/1.12 var(--display); text-wrap: balance; }
+.stamp-when { margin: 10px 0 0; font: 700 15px/1.3 var(--text); }
+.stamp-wrap.late .stamp-face { background: var(--paper); color: var(--muted); }
+.stamp-wrap.late .stamp-date { color: var(--ink2); }
+
+/* A normal week, as a table */
+.week-wrap { margin: 24px 0 16px; overflow-x: auto; border-radius: 22px; background: var(--paper); }
+.week { width: 100%; border-collapse: collapse; font: 600 16px/1.4 var(--text); color: var(--ink2); }
+.week caption { padding: 16px 20px 0; color: var(--muted); font: 600 15px/1.4 var(--text); text-align: left; caption-side: bottom; padding-bottom: 16px; }
+.week th, .week td { padding: 13px 20px; text-align: left; white-space: nowrap; }
+.week thead th { color: var(--ink); font: 700 15px/1.3 var(--text); border-bottom: 2px solid var(--ink); }
+.week tbody th { color: var(--ink); font-weight: 700; }
+.week tbody tr + tr th, .week tbody tr + tr td { border-top: 1px solid var(--line); }
+
+/* Age by age: a card per birthday, with the app's number candle feel */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; padding: 0; list-style: none; }
+.jump a {
+  display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 14px;
+  background: var(--ground); color: var(--ink); font: 400 18px/1 var(--display); text-decoration: none; box-shadow: 0 3px 0 var(--ink);
+  transition: transform var(--press) var(--ease), box-shadow var(--press) var(--ease);
+}
+.jump a:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); color: var(--ink); }
+.jump a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.ages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; margin: 30px 0 0; padding: 0; list-style: none; }
+.age {
+  position: relative; display: grid; align-content: start; gap: 12px; padding: 22px 22px 24px;
+  border: 2.5px solid var(--ink); border-radius: 26px; background: var(--ground); scroll-margin-top: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.age-head { display: flex; align-items: center; gap: 14px; margin: 0; }
+.age-num {
+  flex: none; display: grid; place-items: center; width: 58px; height: 58px; border: 2.5px solid var(--ink); border-radius: 50%;
+  background: var(--sunshine); color: var(--ink); font: 400 26px/1 var(--display); box-shadow: 0 2px 0 var(--ink);
+}
+.age:nth-child(5n+2) .age-num { background: var(--bubblegum); }
+.age:nth-child(5n+3) .age-num { background: var(--cobalt); color: var(--ground); }
+.age:nth-child(5n+4) .age-num { background: var(--mint); }
+.age:nth-child(5n+5) .age-num { background: var(--tomato); }
+.age-num.wide { font-size: 15px; font-family: var(--text); font-weight: 700; }
+.age h3 { margin: 0; color: var(--ink); font: 400 24px/1.1 var(--display); }
+.age-traits { margin: 0; color: var(--muted); font: 600 15px/1.4 var(--text); }
+.age ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.age li { position: relative; padding-left: 18px; color: var(--ink2); font: 500 16px/1.4 var(--text); }
+.age li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.age li b { color: var(--ink); font-weight: 700; }
+.age-note { margin: 4px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--paper); color: var(--ink); font: 600 15px/1.45 var(--text); }
+.age-note a { font-weight: 700; }
+
+/* Hip Hip! at the end of each guide: the sunshine sticker card, with a reminder as it arrives */
+.app-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(24px, 4vw, 52px); align-items: center;
+  margin: 72px 10px 0; padding: clamp(24px, 4vw, 44px); border: 3px solid var(--ink); border-radius: 32px; background: var(--sunshine); color: var(--ink);
+  box-shadow: 0 0 0 10px var(--ground), 0 16px 30px 10px rgba(23, 20, 31, 0.14);
+}
+.app-card h2 { margin: 0 0 14px; color: var(--ink); font: 400 clamp(28px, 3.2vw, 38px)/1.1 var(--display); text-wrap: balance; }
+.app-card p { margin: 0 0 16px; max-width: 44ch; color: var(--ink); }
+.app-card .note { margin: 14px 0 0; color: var(--ink); font: 600 15px/1.4 var(--text); }
+.ping {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start; max-width: 430px; justify-self: center;
+  padding: 16px 20px 17px 16px; border: 2.5px solid var(--ink); border-radius: 24px; background: var(--ground); color: var(--ink2); rotate: -2deg;
+  box-shadow: 0 4px 0 var(--ink), 0 16px 0 -6px var(--ground), 0 16px 0 -3.5px var(--ink), 0 30px 34px -20px rgba(23, 20, 31, 0.35);
+}
+.ping img { width: 46px; height: 46px; border-radius: 11px; }
+.ping-top { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 3px; color: var(--ink); font: 700 16px/1.3 var(--text); }
+.ping-top span { color: var(--muted); font-weight: 600; }
+.ping-text { margin: 0; color: var(--ink2); font: 500 16px/1.4 var(--text); }
+
+/* Compare: what each way of keeping birthdays does */
+.compare-wrap { margin: 24px 0 16px; overflow-x: auto; border-radius: 22px; background: var(--paper); }
+.compare { width: 100%; min-width: 560px; border-collapse: collapse; font: 600 15px/1.4 var(--text); color: var(--ink2); }
+.compare th, .compare td { padding: 12px 16px; text-align: left; vertical-align: top; }
+.compare thead th { color: var(--ink); font: 700 15px/1.3 var(--text); border-bottom: 2px solid var(--ink); }
+.compare tbody th { color: var(--ink); font-weight: 700; }
+.compare tbody tr + tr th, .compare tbody tr + tr td { border-top: 1px solid var(--line); }
+
+/* Steps on the iPhone: a real sequence, so numbered */
+.steps { counter-reset: step; margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.steps li { position: relative; margin: 0; padding: 2px 0 0 46px; counter-increment: step; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--ground); color: var(--ink); font: 400 15px/1 var(--display);
+}
+
+/* The other guides, and the sources */
+.more { margin-top: 64px; max-width: 56rem; }
+.more h2 { margin: 0 0 18px; color: var(--ink); font: 400 clamp(24px, 2.6vw, 28px)/1.15 var(--display); }
+.more ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.more a {
+  display: grid; gap: 6px; height: 100%; padding: 18px 20px; border: 2px solid var(--ink); border-radius: 22px;
+  background: var(--ground); color: var(--ink); text-decoration: none; box-shadow: 0 3px 0 var(--ink);
+  transition: transform var(--press) var(--ease), box-shadow var(--press) var(--ease);
+}
+.more a:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); color: var(--ink); }
+.more a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.more b { font: 700 17px/1.3 var(--text); }
+.more span { color: var(--muted); font: 600 15px/1.4 var(--text); }
+.sources { margin-top: 56px; max-width: var(--measure); color: var(--muted); font: 600 15px/1.5 var(--text); }
+.sources h2 { margin: 0 0 10px; color: var(--ink); font: 700 16px/1.3 var(--text); }
+.sources ul { margin: 0; padding-left: 20px; }
+.sources li { margin: 5px 0; }
+
+/* Page not found */
+.lost { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding-top: clamp(32px, 7vw, 96px); }
+.lost .decor { width: clamp(120px, 18vw, 220px); rotate: 8deg; filter: drop-shadow(0 6px 8px rgba(23, 20, 31, 0.2)); }
+.lost .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+
+@media (max-width: 760px) {
+  .stamps { grid-template-columns: 1fr; gap: 22px; }
+  .stamp-face { min-height: 0; }
+  .app-card { grid-template-columns: 1fr; }
+  .ping { justify-self: start; }
+  .lost { grid-template-columns: 1fr; }
+  .lost .decor { order: -1; width: 110px; }
+}
+@media (max-width: 520px) {
+  .calc-field input { width: 100%; }
+  .week th, .week td { padding: 12px 14px; white-space: normal; }
+}

@@ -387,6 +387,9 @@ body { margin: 0; background: #FFFFFF; }
 .hh .foot-links { display: flex; gap: 22px; }
 .hh .foot-links a { color: var(--ink); text-decoration: none; }
 .hh .foot-links a:hover { text-decoration: underline; }
+.hh .foot-guides { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 4px 22px; }
+.hh .foot-guides a { color: var(--ink); text-decoration: none; }
+.hh .foot-guides a:hover { text-decoration: underline; }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 1000px) {

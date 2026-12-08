@@ -94,6 +94,10 @@ strong { color: var(--ink); font-weight: 700; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .foot-links a { color: var(--ink); text-decoration: none; }
 .foot-links a:hover { text-decoration: underline; }
+/* The guides, on a row of their own under the footer's links */
+.foot-guides { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 4px 22px; }
+.foot-guides a { color: var(--ink); text-decoration: none; }
+.foot-guides a:hover { text-decoration: underline; }
 
 /* Page furniture */
 .page { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
