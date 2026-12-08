@@ -616,8 +616,11 @@ body { margin: 0; background: #FFFFFF; }
     to { opacity: 1; scale: 1; translate: 0 0; rotate: var(--r); }
   }
 
-  /* Your year: the ring turns through the months while their rows change beside it */
-  .hh:not(.is-static) .year { --d: min(60vh, 40vw); height: 560vh; view-timeline: --year block; }
+  /* Your year: the ring turns through December and January while their rows change beside it, then the page carries on.
+     This line is written by design/website-directions/tools/site_wheel.py: the section's height, and as shares of its
+     scroll, how long a dot stays lit (--win), a month (--mf) or a name in the centre (--cf) takes to change, and when
+     the hint fades (--h0 to --h1) */
+  .hh:not(.is-static) .year { --d: min(60vh, 40vw); height: 290vh; view-timeline: --year block; --win: 3.368%; --mf: 2.421%; --cf: 1.947%; --h0: 16%; --h1: 23%; }
   .hh:not(.is-static) .ystage {
     position: sticky; top: 0; height: 100vh; width: auto; margin: 0; overflow: hidden;
     padding: 0 max(var(--gutter), calc(50% - 620px));
@@ -629,55 +632,45 @@ body { margin: 0; background: #FFFFFF; }
   .hh:not(.is-static) .month {
     display: block; grid-area: 1 / 1; align-self: center;
     animation: m-in linear both; animation-timeline: --year;
-    animation-range: contain calc(var(--p0) - 1%) contain calc(var(--p0) + 1%);
+    animation-range: contain calc(var(--p0) - var(--mf)) contain calc(var(--p0) + var(--mf));
   }
   .hh:not(.is-static) .month > * {
     animation: m-out linear forwards; animation-timeline: --year;
-    animation-range: contain calc(var(--p1) - 1%) contain calc(var(--p1) + 1%);
+    animation-range: contain calc(var(--p1) - var(--mf)) contain calc(var(--p1) + var(--mf));
   }
-  /* December is there from the start; November stays at the end */
+  /* December is there from the start; January stays at the end */
   .hh:not(.is-static) .month.first, .hh:not(.is-static) .month.last > * { animation: none; }
   @keyframes m-in { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
   @keyframes m-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -24px; } }
-  .hh:not(.is-static) .year-hint { display: flex; animation: fade-out linear both; animation-timeline: --year; animation-range: contain 9% contain 13%; }
+  .hh:not(.is-static) .year-hint { display: flex; animation: fade-out linear both; animation-timeline: --year; animation-range: contain var(--h0) contain var(--h1); }
   .hh:not(.is-static) .hero-dial { justify-self: center; }
   .hh:not(.is-static) .hero-dial .dial { animation: turn linear both; animation-timeline: --year; animation-range: contain 0% contain 100%; }
   @keyframes turn {
-    0%, 12% { rotate: -2.959deg; }
-    30% { rotate: -30.575deg; }
-    42% { rotate: -61.151deg; }
-    52% { rotate: -88.767deg; }
-    62% { rotate: -119.342deg; }
-    65% { rotate: -148.932deg; }
-    68% { rotate: -179.507deg; }
-    71% { rotate: -209.096deg; }
-    74% { rotate: -239.671deg; }
-    77% { rotate: -270.247deg; }
-    80% { rotate: -299.836deg; }
-    83% { rotate: -330.411deg; }
-    95%, 100% { rotate: -359.014deg; }
+    0%, 21% { rotate: -2.959deg; }
+    63% { rotate: -30.575deg; }
+    92%, 100% { rotate: -61.151deg; }
   }
   /* The same in the ring's centre: each name comes in on its outer span and leaves on its inner one */
   .hh:not(.is-static) .hero-dial .cm > span, .hh:not(.is-static) .hero-dial .cn > span {
     visibility: visible;
     animation: c-in linear both; animation-timeline: --year;
-    animation-range: contain calc(var(--p0) - 0.8%) contain calc(var(--p0) + 0.8%);
+    animation-range: contain calc(var(--p0) - var(--cf)) contain calc(var(--p0) + var(--cf));
   }
   .hh:not(.is-static) .hero-dial .cm > span > span, .hh:not(.is-static) .hero-dial .cn > span > span {
     animation: c-out linear forwards; animation-timeline: --year;
-    animation-range: contain calc(var(--p1) - 0.8%) contain calc(var(--p1) + 0.8%);
+    animation-range: contain calc(var(--p1) - var(--cf)) contain calc(var(--p1) + var(--cf));
   }
   .hh:not(.is-static) .hero-dial .cm > span:first-child, .hh:not(.is-static) .hero-dial .cn > span:first-child,
   .hh:not(.is-static) .hero-dial .cm > span:last-child > span, .hh:not(.is-static) .hero-dial .cn > span:last-child > span { animation: none; }
   @keyframes c-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
   @keyframes c-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -12px; } }
   /* Whoever passes the marker gets a nudge, on the ring and in the list */
-  .hh:not(.is-static) .hero-dial .pd i { animation: dot-hit linear both; animation-timeline: --year; animation-range: contain calc(var(--hit) - 1.6%) contain calc(var(--hit) + 1.6%); }
+  .hh:not(.is-static) .hero-dial .pd.hit i { animation: dot-hit linear both; animation-timeline: --year; animation-range: contain calc(var(--hit) - var(--win)) contain calc(var(--hit) + var(--win)); }
   @keyframes dot-hit { 50% { scale: 1.55; } }
   .hh:not(.is-static) .month .row::before {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0;
     background: var(--ground); box-shadow: 0 10px 24px -14px rgba(23, 20, 31, 0.45);
-    animation: row-hit linear both; animation-timeline: --year; animation-range: contain calc(var(--hit) - 1.6%) contain calc(var(--hit) + 1.6%);
+    animation: row-hit linear both; animation-timeline: --year; animation-range: contain calc(var(--hit) - var(--win)) contain calc(var(--hit) + var(--win));
   }
   @keyframes row-hit { 50% { opacity: 1; } }
 
