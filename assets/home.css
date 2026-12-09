@@ -1,6 +1,6 @@
 /* Hip Hip! home page, hiphipapp.com. Light mode only.
    Made from website direction D3b (board 26g) on 8 December 2026 and edited by hand from then on.
-   Tokens match app/ManyHappy/Design/Theme.swift. Motion is scroll-driven CSS: everything the scroll
+   Tokens match app/HipHip/Design/Theme.swift. Motion is scroll-driven CSS: everything the scroll
    moves is moved or faded (transform and opacity) so the browser can run it off the main thread,
    except the candle's frames. Without scroll-driven animations, or with Reduce Motion, the page is still. */
 
@@ -111,7 +111,8 @@ body { margin: 0; background: #FFFFFF; }
   width: min(100% - 2 * var(--gutter), var(--wrap)); margin: 0 auto; padding: 100px 0 110px;
 }
 .hh .reveal-text { max-width: 600px; }
-.hh h1 { margin: 0; color: var(--ink); font: 400 84px/1.02 var(--display); text-wrap: balance; }
+.hh h1 { margin: 0; color: var(--ink); font: 400 74px/1.02 var(--display); text-wrap: balance; }
+.hh h1 span { display: block; }
 .hh .lede { margin: 26px 0 0; max-width: 33ch; color: var(--ink2); font-size: 21px; line-height: 1.5; }
 .hh .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 34px; }
 .hh .cta-note { margin: 0; color: var(--muted); font: 600 15px/1.4 var(--text); }
@@ -444,7 +445,7 @@ body { margin: 0; background: #FFFFFF; }
 @media (max-width: 520px) {
   .hh .wordmark { font-size: 24px; }
   .hh .nav .btn { min-height: 40px; padding: 0 14px; font-size: 13px; }
-  .hh h1 { font-size: 46px; }
+  .hh h1 { font-size: 40px; }
   .hh h2 { font-size: 40px; }
   .hh .hero-phone { width: 280px; }
   .hh .row { gap: 10px; padding-right: 10px; }
@@ -572,7 +573,7 @@ body { margin: 0; background: #FFFFFF; }
     width: min(44vw, 580px); pointer-events: auto;
     animation: text-in linear both; animation-timeline: --hero; animation-range: contain 78% contain 92%;
   }
-  .hh:not(.is-static) h1 { font-size: clamp(48px, 5.6vw, 84px); }
+  .hh:not(.is-static) h1 { font-size: clamp(44px, 4.8vw, 74px); }
   @keyframes text-in { from { opacity: 0; translate: 0 calc(var(--ty) + 48px); } }
   .hh:not(.is-static) .phone-spot { position: absolute; inset: 0; min-height: 0; display: block; }
   .hh:not(.is-static) .hero-phone {
