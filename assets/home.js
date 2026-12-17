@@ -35,6 +35,12 @@ function setup(root) {
       burst.classList.remove("go");
       void burst.offsetWidth;
       burst.classList.add("go");
+      // It's the App Store link now: let the confetti go off before the page leaves, unless
+      // they asked for a new tab or window.
+      if (cheer.href && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) {
+        e.preventDefault();
+        setTimeout(function () { location.href = cheer.href; }, 450);
+      }
     });
     if (fine && !still) {
       on(cheer, "pointermove", function (e) {

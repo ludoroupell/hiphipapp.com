@@ -2,7 +2,8 @@
    The last day to post a card first or second class so Royal Mail's aim gets it there by a date.
 
    The rules are the app's (app/Packages/ReminderPlanner/Sources/ReminderPlanner/Posting.swift),
-   with three changes the app is due to make too (board item c30):
+   which made these three changes too on 8 December 2026 (board item c30). The app's PostingTests
+   repeat the worked examples in check_post_by.js, so keep the two in step:
    - second class is delivered Monday to Friday only. Ofcom allowed this from 28 July 2025 and
      Royal Mail has been moving delivery offices over area by area since; where one hasn't moved
      yet, second class can still come on a Saturday, so counting weekdays is only ever earlier;

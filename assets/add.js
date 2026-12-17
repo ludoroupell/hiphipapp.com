@@ -14,7 +14,7 @@
 
   // The App Store listing, once Hip Hip! is live (Links.appStoreID in the app). Until then the
   // button goes to the home page.
-  const APP_STORE_URL = "";
+  const APP_STORE_URL = "https://apps.apple.com/app/id6844780619";
 
   const VERSION = "1";
   const LONGEST_NAME = 80;

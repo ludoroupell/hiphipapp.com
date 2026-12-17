@@ -1,7 +1,7 @@
 /* Hip Hip! website: the privacy and help pages. Light mode only.
    Restyled on 8 December 2026 to match the home page (assets/home.css, which the home uses on its own):
    the same nav, type, buttons, sticker cards and footer.
-   Tokens match app/ManyHappy/Design/Theme.swift and Hybrid-DNA.dc.html. */
+   Tokens match app/HipHip/Design/Theme.swift and Hybrid-DNA.dc.html. */
 
 @font-face { font-family: "Shrikhand"; src: url("../fonts/Shrikhand-Regular.woff2") format("woff2"), url("../fonts/Shrikhand-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "DM Sans"; src: url("../fonts/DMSans-Medium.woff2") format("woff2"), url("../fonts/DMSans-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
