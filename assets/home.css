@@ -484,12 +484,20 @@ body { margin: 0; background: #FFFFFF; }
   .hh:not(.is-static) .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--ground); container-type: size; }
   /* The panel keeps the candle in its own layer, under the shutters */
   .hh:not(.is-static) .panel { position: absolute; inset: 0; height: auto; isolation: isolate; }
+  /* Once the app's screen is in (72%), the red goes, so it can never show round the phone. On a
+     phone the red's bottom edge travels furthest, and if it lagged the scroll it showed as a red
+     slab under the phone (17 December 2026). So the shutters also finish at 68%, before the
+     bezel shows. */
+  .hh:not(.is-static) .panel {
+    animation: panel-out linear both; animation-timeline: --hero; animation-range: contain 72% contain 74%;
+  }
+  @keyframes panel-out { to { opacity: 0; } }
   /* The red shrinks into the phone's screen: white shutters slide in from each side and the
      corners round off as they meet. They're moved, never redrawn, so they keep up with the scroll. */
   .hh:not(.is-static) .shut { display: block; position: absolute; inset: 0; pointer-events: none; }
   .hh:not(.is-static) .shut i {
     position: absolute; width: 100%; height: 100%; background: var(--ground);
-    animation: linear both; animation-timeline: --hero; animation-range: contain 50% contain 72%;
+    animation: linear both; animation-timeline: --hero; animation-range: contain 50% contain 68%;
   }
   .hh:not(.is-static) .shut .t { left: 0; bottom: 100%; animation-name: shut-t; }
   .hh:not(.is-static) .shut .b { left: 0; top: 100%; animation-name: shut-b; }
