@@ -1,7 +1,10 @@
 // Hip Hip! website: reads a share link on the add/ page (board 32d).
 //
-// The link is https://hiphipapp.com/add/#1<base64url(raw DEFLATE(JSON))>, made by the app's
-// ShareLinks package (app/Packages/ShareLinks). Everything after the # stays in this browser:
+// The link is https://hiphipapp.com/add/#<format><base64url>, made by the app's ShareLinks
+// package (app/Packages/ShareLinks). Format 1 (1.0 and 1.1) is raw DEFLATE of JSON. Formats 2 and
+// 3 (from 1.2, 17 December 2026) are the dates packed as bytes, as CompactLink.swift writes them,
+// as they are (2) or squeezed with raw DEFLATE (3): about 60% shorter. Change both together, and
+// run design/website-directions/tools/check_add_link.js. Everything after the # stays in this browser:
 // it is never sent to the website, and nothing here sends or stores it. Names from the link are
 // only ever set as text, never as markup.
 //
@@ -16,7 +19,6 @@
   // the button would say Coming soon to iPhone instead.
   const APP_STORE_URL = "https://apps.apple.com/app/id6844780619";
 
-  const VERSION = "1";
   const LONGEST_NAME = 80;
   const MOST_DATES = 300;
   const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -60,6 +62,11 @@
     return new Response(stream).text();
   }
 
+  async function inflateBytes(data) {
+    const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+
   function clean(text) {
     if (typeof text !== "string") return null;
     // Control characters out, spaces trimmed, as the app does.
@@ -101,15 +108,87 @@
     return { from: clean(json.f) ?? "", sent, people, bumps };
   }
 
+  // Formats 2 and 3: see CompactLink.swift for the layout. Dates are numbers,
+  // (year − 1900) × 372 + (month − 1) × 31 + (day − 1), or without the year just the last part.
+  function packed(data) {
+    let at = 0;
+    const byte = () => {
+      if (at >= data.length) throw new LinkError("damaged");
+      return data[at++];
+    };
+    const take = (count) => {
+      if (at + count > data.length) throw new LinkError("damaged");
+      at += count;
+      return data.subarray(at - count, at);
+    };
+    const varint = () => {
+      let value = 0;
+      for (let shift = 0; shift <= 21; shift += 7) {
+        const next = byte();
+        value += (next & 0x7f) * 2 ** shift;
+        if (!(next & 0x80)) return value;
+      }
+      throw new LinkError("damaged");
+    };
+    const text = () => {
+      const length = varint();
+      if (length > 4000) throw new LinkError("damaged");
+      try { return new TextDecoder("utf-8", { fatal: true }).decode(take(length)); } catch (error) {
+        throw error instanceof LinkError ? error : new LinkError("damaged");
+      }
+    };
+    const date = (index, hasYear) => {
+      if (!hasYear && index >= 372) return null;
+      const monthDay = index % 372;
+      const month = Math.floor(monthDay / 31) + 1;
+      const dayOfMonth = (monthDay % 31) + 1;
+      return day(hasYear ? `${Math.floor(index / 372) + 1900}-${month}-${dayOfMonth}` : `${month}-${dayOfMonth}`);
+    };
+    const id = (idBytes, isBaby) => (isBaby ? "baby-" : "") + "link-"
+      + btoa(String.fromCharCode(...idBytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+    const from = text();
+    const sent = date(varint(), true);
+    if (!sent) throw new LinkError("damaged");
+    const peopleCount = varint();
+    if (peopleCount > MOST_DATES * 4) throw new LinkError("damaged");
+    const people = [];
+    for (let n = 0; n < peopleCount; n++) {
+      const flags = byte();
+      if (flags & 64 && byte() === 0) text(); // The circle: the page doesn't show it.
+      const idBytes = take(6);
+      const born = date(varint(), (flags & 2) !== 0);
+      const name = clean(text());
+      if (flags & 16) text(); // Who wishes go to.
+      if (born && name) people.push({ id: id(idBytes, (flags & 32) !== 0), name, born, isKid: (flags & 1) !== 0 && born.year !== null });
+    }
+    const bumpCount = varint();
+    if (bumpCount > MOST_DATES * 4) throw new LinkError("damaged");
+    const bumps = [];
+    for (let n = 0; n < bumpCount; n++) {
+      byte(); // Flags: due month only.
+      const idBytes = take(6);
+      const due = date(varint(), true);
+      const name = clean(text());
+      if (due && name) bumps.push({ id: id(idBytes, false), name, due });
+    }
+    if (!people.length && !bumps.length) throw new LinkError("damaged");
+    const kept = people.slice(0, MOST_DATES);
+    return { from: clean(from) ?? "", sent, people: kept, bumps: bumps.slice(0, Math.max(0, MOST_DATES - kept.length)) };
+  }
+
   async function decode(fragment) {
     const text = fragment.trim();
     if (!text) throw new LinkError("empty");
-    if (text[0] !== VERSION) throw new LinkError(/\d/.test(text[0]) ? "newer" : "damaged");
-    let json;
-    try { json = JSON.parse(await inflate(bytes(text.slice(1)))); } catch (error) {
+    const format = text[0];
+    if (!["1", "2", "3"].includes(format)) throw new LinkError(/\d/.test(format) ? "newer" : "damaged");
+    try {
+      const data = bytes(text.slice(1));
+      if (format === "1") return read(JSON.parse(await inflate(data)));
+      return packed(format === "3" ? await inflateBytes(data) : data);
+    } catch (error) {
       throw error instanceof LinkError ? error : new LinkError("damaged");
     }
-    return read(json);
   }
 
   // MARK: Days
@@ -238,7 +317,8 @@
   async function start() {
     const fragment = location.hash.replace(/^#/, "");
     if (!fragment) return show("empty");
-    if (!("DecompressionStream" in window)) {
+    // Format 2 needs nothing from the browser; 1 and 3 need it to unsqueeze them.
+    if (fragment[0] !== "2" && !("DecompressionStream" in window)) {
       // An older browser: the app can still read it.
       show("unread");
       offerTheApp(fragment, null);
