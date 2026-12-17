@@ -19,7 +19,8 @@ function setup(root) {
     on(panel, "pointerleave", function () { panel.style.setProperty("--mx", "0"); panel.style.setProperty("--my", "0"); });
   }
 
-  // The closing button pops confetti from where it was pressed, and pulls gently towards the pointer.
+  // The closing App Store badge pops confetti from where it was pressed. Apple's badge mustn't
+  // move, so it no longer pulls towards the pointer.
   var cheer = root.querySelector(".cheer");
   var burst = root.querySelector(".closing .burst");
   var closing = root.querySelector(".closing");
@@ -42,15 +43,6 @@ function setup(root) {
         setTimeout(function () { location.href = cheer.href; }, 450);
       }
     });
-    if (fine && !still) {
-      on(cheer, "pointermove", function (e) {
-        var b = cheer.getBoundingClientRect();
-        var dx = (e.clientX - (b.left + b.width / 2)) * 0.16;
-        var dy = (e.clientY - (b.top + b.height / 2)) * 0.26;
-        cheer.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px";
-      });
-      on(cheer, "pointerleave", function () { cheer.style.translate = ""; });
-    }
   }
   // Phones and narrow windows: the screens sit in a row you swipe. The dots follow along and take you to a screen.
   var track = root.querySelector(".car-track");

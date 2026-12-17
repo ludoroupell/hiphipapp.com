@@ -65,11 +65,11 @@ body { margin: 0; background: #FFFFFF; }
 }
 .hh .wordmark { font: 400 30px/1 var(--display); color: var(--ink); text-decoration: none; padding-bottom: 4px; white-space: nowrap; }
 .hh .nav-links { display: flex; align-items: center; gap: 6px; }
-.hh .nav-links a:not(.btn) {
+.hh .nav-links a:not(.btn):not(.store-badge) {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
   color: var(--ink); font: 700 16px/1 var(--text); text-decoration: none; transition: background-color var(--tap) var(--ease);
 }
-.hh .nav-links a:not(.btn):hover { background: rgba(23, 20, 31, 0.1); }
+.hh .nav-links a:not(.btn):not(.store-badge):hover { background: rgba(23, 20, 31, 0.1); }
 .hh .nav .btn { min-height: 46px; padding: 0 20px; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
 
 /* ---------- Hero: the static layout, used on the canvas and with Reduce Motion ---------- */
@@ -394,7 +394,7 @@ body { margin: 0; background: #FFFFFF; }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 1000px) {
-  .hh .nav-links a:not(.btn) { display: none; }
+  .hh .nav-links a:not(.btn):not(.store-badge) { display: none; }
   .hh .sec-head, .hh .wish-in, .hh .privacy-in { grid-template-columns: 1fr; }
   .hh h2 { font-size: 46px; }
   /* The screens sit in a row you swipe, with dots to follow */
@@ -711,3 +711,12 @@ body { margin: 0; background: #FFFFFF; }
   .hh *, .hh *::before, .hh *::after { transition-duration: 0s !important; }
   .hh .w { animation: none !important; }
 }
+
+/* Apple's own Download on the App Store badge (assets/badges/, from Apple's Marketing Tools,
+   17 December 2026). Apple's rules: never changed, recoloured or animated, at least 40px tall on
+   screen, with clear space of a quarter of its height all round. So no hover motion here. */
+.hh .store-badge { display: inline-block; flex: none; line-height: 0; border-radius: 8px; text-decoration: none; }
+.hh .store-badge img { display: block; width: auto; height: 40px; }
+.hh .store-badge-lg img { height: 52px; }
+.hh .store-badge-xl img { height: 60px; }
+.hh .nav-links .store-badge { margin-left: 10px; }

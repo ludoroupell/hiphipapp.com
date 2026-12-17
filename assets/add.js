@@ -12,8 +12,8 @@
 (() => {
   "use strict";
 
-  // The App Store listing, once Hip Hip! is live (Links.appStoreID in the app). Until then the
-  // button goes to the home page.
+  // The App Store listing (Links.appStoreID in the app), live since 17 December 2026. Left empty,
+  // the button would say Coming soon to iPhone instead.
   const APP_STORE_URL = "https://apps.apple.com/app/id6844780619";
 
   const VERSION = "1";

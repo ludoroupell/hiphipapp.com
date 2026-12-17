@@ -257,7 +257,7 @@ h1 {
 
 /* Narrow screens */
 @media (max-width: 640px) {
-  .nav .cta { display: none; }
+  .nav .cta, .nav .store-badge { display: none; }
   .summary { grid-template-columns: 1fr; justify-items: start; }
   .zero { width: 156px; height: 156px; }
   .zero b { font-size: 64px; }
@@ -273,3 +273,13 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.nav a.store-badge, .nav a.store-badge:hover { min-height: 0; padding: 0; margin: 0 0 0 10px; background: none; }
+
+/* Apple's own Download on the App Store badge (assets/badges/, from Apple's Marketing Tools,
+   17 December 2026). Apple's rules: never changed, recoloured or animated, at least 40px tall on
+   screen, with clear space of a quarter of its height all round. So no hover motion here. */
+.store-badge { display: inline-block; flex: none; line-height: 0; border-radius: 8px; text-decoration: none; }
+.store-badge img { display: block; width: auto; height: 40px; }
+.store-badge-lg img { height: 52px; }
+.store-badge-xl img { height: 60px; }
